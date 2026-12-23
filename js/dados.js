@@ -5,6 +5,6 @@
    "mensagem" é opcional: com ela, o encontro ganha o botão do WhatsApp (no máximo 2 encontros). */
 window.NIU_DADOS = {
   whatsapp: '5527999860324',
-  chave: 'niu-rascunho-v13',
+  chave: 'niu-rascunho-v14',
   eventos: []
 };

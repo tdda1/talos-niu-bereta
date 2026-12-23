@@ -13,201 +13,249 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#232325">
 <link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="preload" as="image" href="assets/abertura.webp" fetchpriority="high">
 <style>
 @font-face{font-family:Bodoni;src:url(assets/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Bodoni;src:url(assets/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Figtree;src:url(assets/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--carvao:#232325;--carvao-2:#2f2f32;--giz:#f4f3f1;--giz-2:#c9c7c4;--petroleo:#0f6e84;--turquesa:#2fdccb;--marinho:#1f2a5c;--ceu:#e8f1f6;--papel:#ffffff;--tinta:#1f2a5c;--tinta-2:#46527a;--fio:rgba(31,42,92,.18);--serifa:Bodoni,"Bodoni 72",Didot,serif;--sans:Figtree,system-ui,sans-serif}
+:root{--carvao:#232325;--carvao-2:#343437;--giz:#f4f3f1;--giz-2:#cfcdca;--petroleo:#0f6e84;--turquesa:#2fdccb;--marinho:#1f2a5c;--ceu:#e8f1f6;--papel:#fff;--tinta:#1f2a5c;--tinta-2:#46527a;--fio:rgba(31,42,92,.18);--serifa:Bodoni,"Bodoni 72",Didot,serif;--sans:Figtree,system-ui,sans-serif}
 [data-tema=escuro]{--ceu:#101a33;--papel:#16223f;--tinta:#eef3f8;--tinta-2:#b8c4dc;--fio:rgba(238,243,248,.2)}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--carvao)}
-body{font:400 17px/1.6 var(--sans);color:var(--tinta);background:var(--ceu);overflow-x:hidden}
-img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{font-weight:400;text-wrap:balance}
+html{-webkit-text-size-adjust:100%;background:var(--carvao)}
+body{font:400 17px/1.6 var(--sans);color:var(--tinta);background:var(--ceu);overflow-x:clip}
+img,svg{display:block;max-width:100%}a{color:inherit}h1,h2,h3{font-weight:400;text-wrap:balance}
 .dentro{width:min(100% - 44px,1120px);margin-inline:auto}
 :focus-visible{outline:2px solid var(--turquesa);outline-offset:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* barra: só o aviso de prévia e a troca de versão */
 .barra{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:10px 12px 0 22px;color:var(--giz);font-size:14px}
 .tema{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
 .tema svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 [data-tema=claro] .sol,[data-tema=escuro] .lua{display:none}
 
 /* entrada: o fio da arte dela corre a tela e abre a página */
-.vinheta{position:fixed;inset:0;z-index:20;background:var(--carvao);display:grid;place-items:center;animation:abre .5s 1.35s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.vinheta{position:fixed;inset:0;z-index:30;background:var(--carvao);display:grid;place-items:center;animation:abre .6s 1.3s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
 .vinheta i{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--giz);transform-origin:right;animation:corre 1s cubic-bezier(.6,0,.2,1) both}
-.vinheta b{font:400 15px/1 var(--sans);color:var(--giz);background:var(--carvao);padding:0 18px;position:relative;opacity:0;animation:surge .5s .55s forwards}
+.vinheta b{font:400 15px/1 var(--sans);color:var(--giz);background:var(--carvao);padding:0 18px;position:relative;opacity:0;animation:surge .5s .5s forwards}
 @keyframes corre{from{transform:scaleX(0)}}@keyframes surge{to{opacity:1}}@keyframes abre{to{clip-path:inset(0 0 100%)}}
 
-/* 1 · abertura: o retrato dela, inteiro, com a letra dela */
-.abertura{position:relative;background:var(--carvao) url(assets/grao.png);color:var(--giz);isolation:isolate}
-.abertura figure{position:relative}
+/* a borboleta da marca: duas mulheres, frente a frente */
+.mariposa{--c1:#e3e1de;--c2:#8b8a8a;--c3:#626165;--l:#fff;overflow:visible}
+.mariposa .t{fill:var(--c1)}.mariposa .a{fill:var(--c2)}.mariposa .n{fill:var(--c3)}.mariposa .c{fill:var(--l)}
+.mariposa .f{fill:none;stroke:var(--l);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.mariposa .an{stroke-width:1.7}
+.mariposa path{transition:fill .5s,stroke .5s}
+.mariposa.viva{--c1:#27e2c8;--c2:#5e9cbb;--c3:#1f2a5c;--l:#101426}
+
+/* 1 · abertura */
+.abertura{position:relative;background:var(--carvao) url(assets/grao.png);color:var(--giz);overflow:clip}
+.abertura figure{position:relative;transform-origin:50% 30%}
 .abertura figure img{width:100%;height:auto}
-.abertura figure::after{content:"";position:absolute;inset:auto 0 -1px;height:34%;background:url(assets/grao.png),linear-gradient(transparent,var(--carvao))}
-.abertura .dito{margin-top:-46px;position:relative;padding-bottom:58px}
+.abertura figure::after{content:"";position:absolute;inset:auto 0 -1px;height:36%;background:url(assets/grao.png),linear-gradient(transparent,var(--carvao))}
+.abertura .dito{margin-top:-46px;position:relative;padding-bottom:64px}
 .abertura h2{font:400 clamp(33px,10.4vw,60px)/1.04 var(--serifa);letter-spacing:-.012em}
-.abertura .dito p{margin:18px 0 28px;max-width:33ch;color:var(--giz-2)}
+.abertura .dito p{margin:18px 0 26px;max-width:33ch;color:var(--giz-2)}
 .seta{display:inline-flex;align-items:center;gap:16px;min-height:48px;text-decoration:none;font-weight:600}
 .seta i{display:block;width:74px;height:1px;background:currentColor;position:relative;transition:width .35s}
 .seta i::after{content:"";position:absolute;right:-22px;top:-11px;width:22px;height:22px;border:1.4px solid currentColor;border-radius:4px;background:linear-gradient(45deg,transparent 46%,currentColor 46% 54%,transparent 54%) 7px 5px/6px 6px no-repeat,linear-gradient(-45deg,transparent 46%,currentColor 46% 54%,transparent 54%) 7px 11px/6px 6px no-repeat}
 .seta:hover i{width:96px}
 
-/* 2 · a história */
-.historia{background:var(--carvao-2) url(assets/grao.png);color:var(--giz)}
-.historia{position:relative}.historia::after{content:"";position:absolute;inset:auto 0 -1px;z-index:1;height:120px;background:linear-gradient(rgba(52,52,55,0),#343437);pointer-events:none}
-.historia .dentro{position:relative;z-index:2}
-.historia .foto{position:relative}
-.historia .foto img{width:100%;height:auto}
-.historia .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--carvao) 0,transparent 26% 62%,var(--carvao-2) 100%)}
-.tarja{display:inline;font:400 clamp(27px,7.4vw,44px)/1.5 var(--serifa);background:var(--petroleo);color:#fff;padding:.08em .34em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.historia h2{margin-top:-64px;position:relative}
-.historia .texto{padding:34px 0 72px;display:grid;gap:20px}
-.historia .texto p{max-width:56ch;color:#dedcd9}
-.fala{font:400 clamp(25px,6.7vw,38px)/1.24 var(--serifa);color:#fff!important;max-width:22ch!important;margin:6px 0}
+/* 2 · a história: a foto fica, as palavras acendem */
+.historia{position:relative;background:linear-gradient(var(--carvao),var(--carvao-2));color:var(--giz)}
+.janela{position:relative;overflow:hidden;height:min(31svh,260px)}
+.janela img{width:100%;height:100%;object-fit:cover;object-position:46% 40%;transform-origin:46% 45%}
+.janela::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--carvao),transparent 24%)}
+.fio{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fio path{fill:none;stroke:#fff;stroke-width:1.2;opacity:.55}
+.passos{position:relative;z-index:1;padding:36px 0 56px}
+.passos h2{margin-bottom:34px}
+.tarja{display:inline;font:400 clamp(26px,7vw,40px)/1.5 var(--serifa);background:var(--petroleo);color:#fff;padding:.08em .34em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.passo{font:400 clamp(25px,6.9vw,38px)/1.26 var(--serifa);max-width:22em;margin-bottom:26px}
+.passo .w{opacity:.16}
 
-/* 3 · de reativa a intencional: a foto ganha cor na mão de quem lê */
-.virada{background:linear-gradient(#343437,var(--ceu) 46%);padding:0 0 70px}
-.virada h2{font:400 clamp(36px,10vw,64px)/1.02 var(--serifa);color:var(--giz);letter-spacing:-.012em}
-.virada .guia{color:var(--giz);margin:12px 0 26px;max-width:34ch}
-.quadro{--x:28%;position:relative;width:min(100%,360px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#999;touch-action:pan-y}
-.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.quadro .pb{filter:grayscale(1) contrast(1.08) brightness(.86)}
-.quadro .cor{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.quadro .risco{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
-.quadro .risco::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%230f6e84' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m19 17-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E") center/100%;box-shadow:0 6px 22px rgba(0,0,0,.28)}
-.quadro input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.quadro input:focus-visible~.risco::after{outline:3px solid var(--turquesa);outline-offset:3px}
-.estado{min-height:176px;margin-top:24px;max-width:36ch}
-.estado h3{font:500 30px/1.1 var(--serifa);margin-bottom:8px}
-.estado p{color:var(--tinta-2)}
-.estado [hidden]{display:none}
+/* 3 · a virada */
+.virada{position:relative;background:var(--carvao-2);color:var(--giz)}
+.camada{padding:64px 0}
+.moldura{width:min(92vw,360px);margin:0 auto;height:min(56svh,480px);border-radius:18px;overflow:hidden;background:#8a8a8a}
+.moldura img{width:100%;height:100%;object-fit:cover;object-position:58% 30%}
+.cam-a .moldura img{filter:grayscale(1) contrast(1.08) brightness(.86)}
+.dizer{width:min(92vw,360px);margin:20px auto 0}
+.dizer h3{font:500 clamp(27px,7.6vw,38px)/1.08 var(--serifa);margin-bottom:8px}
+.dizer p{font-size:clamp(16px,4.3vw,18px);line-height:1.5}
+.cam-a .dizer p{color:var(--giz-2)}
+.cam-b{background:var(--ceu);color:var(--tinta)}.cam-b .dizer p{color:var(--tinta-2)}
+.virada .titulo{font:400 clamp(40px,13vw,92px)/1.02 var(--serifa);letter-spacing:-.014em;text-align:center;padding:64px 22px 0}
+.virada .titulo span{display:block}
+.virada .mariposa{width:200px;margin:30px auto 0}
 
 /* 4 · a mentoria */
-.mentoria{background:var(--papel);padding:64px 0 72px}
-.mentoria .marca{width:min(300px,82%);height:auto;margin-bottom:30px}
+.mentoria{background:var(--papel);padding:76px 0 84px;position:relative;overflow:clip}
+.mentoria .marca{width:min(300px,82%);height:auto;margin-bottom:34px}
 [data-tema=escuro] .mentoria .marca{background:#eef3f8;border-radius:12px;padding:14px 16px}
-.temas{list-style:none;padding:0;font:400 clamp(46px,14.4vw,104px)/.98 var(--serifa);letter-spacing:-.02em;margin-bottom:26px}
-.temas li:nth-child(2){padding-left:.5em}.temas li:nth-child(3){color:var(--petroleo)}.temas li:nth-child(4){padding-left:1.1em}
+.temas{list-style:none;padding:0;font:400 clamp(58px,19.4vw,132px)/.96 var(--serifa);letter-spacing:-.03em;margin:0 0 34px -3px}
+.temas li:nth-child(2){font-size:.86em}.temas li:nth-child(3){color:var(--petroleo);font-size:.88em}.temas li:nth-child(4){padding-left:.9em}
 [data-tema=escuro] .temas li:nth-child(3){color:var(--turquesa)}
 .mentoria p{max-width:46ch;color:var(--tinta-2);margin-bottom:14px}
 .chama{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;margin-top:14px;border-radius:12px;background:var(--petroleo);color:#fff;font-weight:600;text-decoration:none;transition:background-color .2s}
 .chama:hover{background:#0b5a6d}
 
-/* 5 · vídeos */
-.videos{padding:64px 0 60px}
-.videos h2,.junto h2{font:400 clamp(34px,9.2vw,56px)/1.05 var(--serifa);letter-spacing:-.012em}
-.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 22px 14px;margin-inline:auto;scrollbar-width:none;max-width:1164px}
-.trilho::-webkit-scrollbar{display:none}
-.video{flex:0 0 min(72vw,300px);scroll-snap-align:center;text-decoration:none;display:block}
-.video span{display:block;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#ccd}
-.video img{width:100%;height:100%;object-fit:cover}
-.video span::after{content:"";position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='%230f6e84'%3E%3Cpath d='M18 14.5v17l14-8.500z'/%3E%3C/svg%3E") center/100%}
-.video strong{display:block;font:500 21px/1.22 var(--serifa);margin-top:14px}
-.video small{font-size:15px;color:var(--tinta-2)}
+/* 5 · vídeos: um cartão pousa sobre o outro */
+.videos{padding:72px 0 80px}
+.videos h2{font:400 clamp(38px,10.4vw,64px)/1.03 var(--serifa);letter-spacing:-.012em}
+.pilha{display:grid;gap:22px;padding-top:28px}
+.cartao{display:block;text-decoration:none;color:#fff;border-radius:20px;overflow:hidden;background:var(--petroleo);transform-origin:50% 0}
+.cartao:nth-child(2){background:var(--marinho)}.cartao:nth-child(3){background:#1b4d5e}
+.cartao .foto{position:relative;height:min(38svh,330px);overflow:hidden}
+.cartao .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cartao .foto::after{content:"";position:absolute;right:16px;bottom:16px;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='%230f6e84'%3E%3Cpath d='M18 14.5v17l14-8.5z'/%3E%3C/svg%3E") center/100%}
+.cartao .fala{padding:20px 20px 22px}
+.cartao q{quotes:"“" "”";display:block;font:400 clamp(24px,6.6vw,32px)/1.2 var(--serifa)}
+.cartao strong{display:block;font-weight:600;margin-top:14px}.cartao small{font-size:15px;opacity:.86}
 
-/* 6 · para caminhar junto */
+/* 6 · o amanhecer do Despertar */
+.manha{position:relative;background:#101a3c;color:#fff}
+.praia{position:relative;height:100svh;min-height:520px;overflow:hidden}
+.praia>*{position:absolute}
+.ceu-dia{inset:0;background:linear-gradient(#164f63 0%,#2d7f91 26%,#e9a987 55%,#ffd9b0 66%)}
+.sol-nasce{left:50%;top:66%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;background:radial-gradient(#fff6e2 0 46%,#ffe0a8 62%,rgba(255,205,140,0) 72%)}
+.mar{inset:66% 0 0;background:linear-gradient(#e7a583,#4d8791 22%,#123a55 78%)}
+.mar i{position:absolute;left:50%;height:2px;border-radius:2px;background:#fff1d2;transform:translateX(-50%);filter:blur(.6px)}
+.mar i:nth-child(1){top:5%;width:30vmin}.mar i:nth-child(2){top:12%;width:21vmin;margin-left:3vmin}.mar i:nth-child(3){top:20%;width:25vmin;margin-left:-2vmin}.mar i:nth-child(4){top:30%;width:14vmin;margin-left:2vmin}.mar i:nth-child(5){top:42%;width:18vmin}.mar i:nth-child(6){top:56%;width:9vmin;margin-left:-2vmin}
+.noite{inset:0;background:linear-gradient(#0b1230,#18265a 62%,#0c1534 66%,#0a1029)}
+.praia .conta{left:0;right:0;top:max(74px,11svh);z-index:2}
+.praia h2{font:400 clamp(42px,12vw,84px)/1.0 var(--serifa);letter-spacing:-.014em}
+.praia p{margin:14px 0 6px;max-width:26ch;font-size:18px}
+.praia a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* 7 · jejum e livro */
 .junto{background:var(--papel);padding:64px 0 70px}
-.junto dl{margin-top:22px}
-.junto dl>div{padding:22px 0;border-top:1px solid var(--fio);display:grid;gap:6px;align-content:start}
-.junto dt{font:500 24px/1.2 var(--serifa)}
-.junto dd{margin:0;color:var(--tinta-2);max-width:48ch}
+.junto dl>div{padding:24px 0;border-top:1px solid var(--fio);display:grid;gap:6px;align-content:start}.junto dl>div:first-child{border:0;padding-top:0}
+.junto dt{font:400 clamp(29px,8vw,42px)/1.1 var(--serifa)}
+.junto dd{margin:0;color:var(--tinta-2);max-width:40ch}
 .junto dd a{color:var(--petroleo);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 [data-tema=escuro] .junto dd a{color:var(--turquesa)}
 
-/* 7 · fecho */
-.fecho{background:var(--marinho);color:#fff;padding:66px 0 40px}
-.fecho blockquote{font:400 clamp(26px,7vw,42px)/1.24 var(--serifa);max-width:23ch}
+/* agenda: só aparece com data marcada no painel */
+.agenda{background:var(--ceu);padding:64px 0}.agenda h2{font:400 clamp(34px,9.2vw,56px)/1.05 var(--serifa);margin-bottom:18px}
+.agenda ol{list-style:none;padding:0}.agenda li{padding:20px 0;border-top:1px solid var(--fio)}
+.agenda time{color:var(--petroleo);font-weight:600}[data-tema=escuro] .agenda time,[data-tema=escuro] .agenda a{color:var(--turquesa)}
+.agenda h3{font:500 24px/1.2 var(--serifa);margin:4px 0}.agenda p{color:var(--tinta-2)}
+.agenda a{color:var(--petroleo);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+
+/* 8 · fecho */
+.fecho{background:var(--marinho);color:#fff;padding:70px 0 104px}
+.fecho blockquote{font:400 clamp(30px,8.4vw,52px)/1.18 var(--serifa);max-width:20ch}
 .fecho cite{display:block;font:400 15px/1.5 var(--sans);margin-top:14px;color:#c3cbe6}
-.redes{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px;margin:38px 0 30px}
+.redes{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px;margin:38px 0 26px}
 .redes a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
 .fecho small{font-size:14px;color:#c3cbe6}
 
-/* agenda: só aparece com data marcada no painel */
-.agenda{background:var(--ceu);padding:64px 0 6px}
-.agenda[hidden]{display:none}
-.agenda h2{font:400 clamp(34px,9.2vw,56px)/1.05 var(--serifa);letter-spacing:-.012em}
-.agenda ol{list-style:none;padding:0;margin-top:22px}
-.agenda li{padding:22px 0;border-top:1px solid var(--fio);display:grid;gap:6px}
-.agenda time{font-weight:600;color:var(--petroleo)}
-[data-tema=escuro] .agenda time{color:var(--turquesa)}
-.agenda h3{font:500 24px/1.2 var(--serifa)}
-.agenda p{color:var(--tinta-2);max-width:48ch}
-.agenda a{color:var(--petroleo);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;justify-self:start}
-[data-tema=escuro] .agenda a{color:var(--turquesa)}
+/* atalhos: quem tem pressa chega em dois toques */
+.ir{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:#fff;color:#1f2a5c;font:600 16px/1 var(--sans);box-shadow:0 8px 28px rgba(0,0,0,.28);display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform .35s,opacity .35s}
 
-/* rascunho do painel, visto só neste navegador */
-.rascunho{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding:8px 22px calc(8px + env(safe-area-inset-bottom));background:var(--marinho);color:#fff;font-size:14px;border-top:1px solid rgba(255,255,255,.25)}
-.rascunho a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
-.com-rascunho body{padding-bottom:96px}
+.ir{animation:entra .5s 2.2s cubic-bezier(.2,.8,.2,1) backwards}@keyframes entra{from{transform:translateY(90px)}}
+.ir.fora{transform:translateY(90px);opacity:0;visibility:hidden;transition:transform .35s,opacity .35s,visibility 0s .35s}
+/* teclado: o bloco em foco aparece inteiro */
+.cartao:focus-visible{z-index:6}
+.conta .dentro:focus-within>*{opacity:1!important;transform:none!important}
+.atalhos{position:fixed;inset:auto 0 0;width:100%;max-width:520px;margin:0 auto;border:0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--papel);color:var(--tinta)}
+.atalhos::backdrop{background:rgba(12,16,34,.55)}
+.atalhos[open]{animation:sobe .35s cubic-bezier(.2,.8,.2,1)}@keyframes sobe{from{transform:translateY(60%)}}
+.atalhos ul{list-style:none;padding:0}
+.atalhos li a{display:flex;min-height:56px;align-items:center;font:400 25px/1.1 var(--serifa);text-decoration:none;border-top:1px solid var(--fio)}
+.atalhos li:first-child a{border:0}
+.atalhos button{margin-top:8px;min-height:48px;width:100%;border:0;background:none;color:var(--tinta-2);font:600 16px var(--sans);cursor:pointer}
 
-.sobe{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.sobe.ja{opacity:1;transform:none}
+html:not(.anima) .noite{display:none}
+/* ——— com movimento ligado ——— */
+.anima .janela{position:sticky;top:0;z-index:2;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.anima .passos{padding:24px 0 20svh}
+.anima .passos h2{margin-bottom:11svh}
+.anima .passo{margin-bottom:14svh}
+.anima .virada{height:450svh}
+.anima .palco{position:sticky;top:0;height:100svh;overflow:hidden}
+.anima .camada{position:absolute;inset:0;padding:7svh 0 0}
+.anima .cam-b{clip-path:circle(0px at var(--cx,50%) var(--cy,45%));will-change:clip-path}
+.anima .virada .titulo{position:absolute;inset:0;z-index:3;padding:0;pointer-events:none}
+.anima .virada .titulo span{position:absolute;left:0;right:0}.anima .virada .titulo span:first-child{top:13svh}.anima .virada .titulo span:last-child{bottom:14svh}
+.anima .virada .mariposa{position:absolute;z-index:4;left:50%;top:47%;margin:0;width:min(116vw,720px,95svh);max-width:none;transform:translate(-50%,-50%);will-change:transform}
+.anima .manha{height:195svh}.anima .praia{position:sticky;top:0}
+.anima .cartao{position:sticky;top:calc(9svh + var(--i)*14px)}
+.anima .pilha{gap:11svh;padding-bottom:4svh}
+
+@media (max-height:700px) and (max-width:859px){.anima .camada{padding-top:5svh}.moldura{height:46svh}.dizer{margin-top:14px}.dizer h3{font-size:25px;margin-bottom:4px}.dizer p{font-size:16px;line-height:1.4}
+  .abertura figure::after{height:46%}.abertura .dito{margin-top:-96px}.abertura h2{font-size:clamp(30px,9.7vw,36px)}.abertura .dito p{margin:10px 0 12px;font-size:16px;line-height:1.45}.ir span{display:none}.ir{padding:0 12px}}
 @media (min-width:860px){
   body{font-size:18px}
   .abertura{display:grid;grid-template-columns:minmax(0,540px) 1fr;align-items:center;column-gap:clamp(40px,6vw,96px);min-height:min(100svh,760px)}
   .abertura figure{align-self:stretch}.abertura figure img{height:100%;object-fit:cover}
   .abertura figure::after{inset:0 0 0 auto;width:36%;height:auto;background:linear-gradient(90deg,transparent,var(--carvao))}
-  .abertura .dito{margin:0;padding:90px 48px 60px 0;width:auto}
-  .abertura h2{font-size:clamp(54px,5.4vw,82px)}
-  .historia .foto img{max-height:520px;object-fit:cover;object-position:50% 40%}
-  .historia .texto{grid-template-columns:1fr 1fr;gap:22px 64px;align-items:start}.fala{grid-row:span 3;font-size:40px}
-  .virada .dentro{display:grid;grid-template-columns:360px 1fr;column-gap:72px;align-items:center}.virada .topo{grid-column:2;align-self:end}.quadro{grid-row:1/3}.estado{align-self:start}
-  .virada{padding-block:84px;background:#343437}.estado h3{color:var(--giz)}.estado p{color:var(--giz-2)}.trilho{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-inline:22px}
-  .mentoria .dentro{display:grid;grid-template-columns:1.1fr 1fr;column-gap:64px;align-items:center}.temas{grid-row:1/3;margin:0}.mentoria .marca{align-self:end}
-  .junto dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
-  .agenda ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+  .abertura .dito{margin:0;padding:90px 48px 60px 0;width:auto}.abertura h2{font-size:clamp(54px,5.4vw,82px)}
+  .historia{display:grid;grid-template-columns:540px 1fr;column-gap:64px}
+  .janela{height:100%;max-height:none}.anima .janela{height:100svh;-webkit-mask:none;mask:none;display:grid;align-items:center}
+  .janela img{height:auto;border-radius:0 18px 18px 0}.janela::after{display:none}
+  .passos .dentro{width:auto;margin-right:48px}.passos{padding-top:12svh}
+  .camada{display:grid;grid-template-columns:360px 420px;justify-content:center;align-content:center;align-items:center;column-gap:72px}.anima .camada{padding:0}
+  .moldura{margin:0}.dizer{margin:0;width:auto}.dizer h3{font-size:46px}
+  .anima .virada .titulo span:first-child{top:7svh}.anima .virada .titulo span:last-child{bottom:7svh}
+  .mentoria .dentro{display:grid;grid-template-columns:1.15fr 1fr;column-gap:64px;align-items:center}.temas{grid-row:1/3;margin-bottom:0}.mentoria .marca{align-self:end}
+  .cartao{display:grid;grid-template-columns:346px 1fr;max-width:900px;margin-inline:auto;width:100%}.cartao .fala{align-self:end;padding:40px}.cartao q{font-size:40px}
+  .junto dl{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}.junto dl>div{border:0;padding:0}
   .fecho .dentro{display:grid;grid-template-columns:1.4fr 1fr;column-gap:64px;align-items:end}.redes{margin:0}.fecho small{grid-column:1/-1;margin-top:46px}
 }
-@media (max-width:859px) and (orientation:landscape){.abertura{display:grid;grid-template-columns:44% 1fr;column-gap:26px;align-items:center}.abertura figure::after{inset:0 0 0 auto;width:34%;height:auto;background:linear-gradient(90deg,transparent,var(--carvao))}.abertura .dito{margin:0;padding:52px 22px 24px 0;width:auto}.abertura h2{font-size:34px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vinheta{display:none}.sobe{opacity:1;transform:none;transition:none}}
+@media (max-width:859px) and (orientation:landscape){
+  .abertura{display:grid;grid-template-columns:44% 1fr;column-gap:26px;align-items:center}.abertura figure::after{inset:0 0 0 auto;width:34%;height:auto;background:linear-gradient(90deg,transparent,var(--carvao))}.abertura .dito{margin:0;padding:52px 22px 24px 0;width:auto}.abertura h2{font-size:34px}
+  .camada{display:grid;grid-template-columns:auto minmax(0,360px);justify-content:center;align-items:center;column-gap:30px}.anima .camada{padding:0}.moldura{height:84svh;width:auto;aspect-ratio:3/4;margin:0}.dizer{margin:0;width:auto}
+  .cartao{display:grid;grid-template-columns:44% 1fr}.cartao .foto{height:auto}.praia{min-height:0}.praia h2{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){.vinheta{display:none}.atalhos[open]{animation:none}}
 </style>
 </head>
 <body>
 <div class="vinheta" aria-hidden="true"><i></i><b>Niu Bereta</b></div>
 <header class="barra"><span>Prévia</span>
-  <button class="tema" type="button" aria-label="Trocar entre claro e escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <button class="tema" type="button" aria-label="Trocar entre claro e escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
 </header>
 <main>
-  <section class="abertura">
+  <section class="abertura" id="inicio">
     <h1 class="vh">Niu Bereta, mentora de mulheres</h1>
-    <figure><img src="assets/abertura.jpg" width="1080" height="1346" alt="Retrato em preto e branco de Niu Bereta sorrindo, com a frase Conheça sua mentora Niu Bereta" fetchpriority="high"></figure>
+    <figure><img src="assets/abertura.webp" width="1080" height="1346" alt="Retrato em preto e branco de Niu Bereta sorrindo, com a frase Conheça sua mentora Niu Bereta" fetchpriority="high"></figure>
     <div class="dito dentro">
       <h2 data-campo="abertura-titulo">Comece, mulher,<br>e comece por você.</h2>
       <p data-campo="abertura-texto">Mentoria cristã para mulheres que cuidam de todo mundo e, por dentro, também precisam de cuidado.</p>
-      <a class="seta" href="#mentoria">Conhecer a mentoria <i aria-hidden="true"></i></a>
+      <a class="seta" href="#mentoria" data-ir>Conhecer a mentoria <i aria-hidden="true"></i></a>
     </div>
   </section>
 
   <section class="historia" id="historia">
-    <div class="foto"><img src="assets/louvor.jpg" width="1080" height="520" alt="Niu de olhos fechados e braços abertos, em um momento de louvor" loading="lazy"></div>
-    <div class="dentro">
+    <svg class="fio" aria-hidden="true"><path/></svg>
+    <div class="janela"><img src="assets/louvor.jpg" width="1080" height="520" alt="Niu de olhos fechados e braços abertos, em um momento de louvor" loading="lazy"></div>
+    <div class="passos"><div class="dentro">
       <h2><span class="tarja" data-campo="historia-titulo">Antes do Mulher de Propósito, existia uma história</span></h2>
-      <div class="texto">
-        <p class="fala sobe" data-campo="historia-fala">“Se alguém me dissesse lá atrás que eu estaria aqui falando pra vocês sobre propósito, com certeza eu não acreditaria.”</p>
-        <p class="sobe" data-campo="historia-1">Busquei muito conhecimento de desenvolvimento pessoal para crescer, até chegar a um ponto de inflexão: ver que a minha capacidade humana é limitada. Eu precisava de algo mais profundo.</p>
-        <p class="sobe" data-campo="historia-2">Foi quando comecei a buscar a Deus de verdade. Resisti muito a esse chamado, até entender que era tempo de compartilhar processos que não precisam ser vividos em silêncio.</p>
-        <p class="sobe" data-campo="historia-3">O que Ele quer é um coração disposto e disponível. A graça não depende de uma história perfeita.</p>
-      </div>
-    </div>
+      <p class="passo" data-campo="historia-fala">“Se alguém me dissesse lá atrás que eu estaria aqui falando pra vocês sobre propósito, com certeza eu não acreditaria.”</p>
+      <p class="passo" data-campo="historia-1">Busquei muito conhecimento para crescer, até ver que a minha capacidade humana é limitada. Eu precisava de algo mais profundo.</p>
+      <p class="passo" data-campo="historia-2">Comecei a buscar a Deus de verdade. Resisti muito a esse chamado, até entender que era tempo de compartilhar processos que não precisam ser vividos em silêncio.</p>
+      <p class="passo" data-campo="historia-3">O que Ele quer é um coração disposto e disponível.</p>
+    </div></div>
   </section>
 
   <section class="virada" id="virada">
-    <div class="dentro">
-      <div class="topo"><h2>De reativa a intencional</h2><p class="guia">Arraste a foto e veja o que muda.</p></div>
-      <div class="quadro" id="quadro">
-        <img class="pb" src="assets/niu-cor.jpg" width="720" height="960" alt="Niu Bereta sentada em sua sala, com uma estante de livros ao fundo" loading="lazy"><img class="cor" src="assets/niu-cor.jpg" width="720" height="960" alt="" loading="lazy">
-        <input type="range" min="0" max="100" value="28" id="passa" aria-label="Da mulher reativa para a mulher intencional"><span class="risco" aria-hidden="true"></span>
+    <div class="palco">
+      <h2 class="titulo"><span>De reativa</span> <span>a intencional</span></h2>
+      <svg class="mariposa" viewBox="-2 -2 356 226" role="img" aria-label="A borboleta do Mulher de Propósito, formada por dois rostos frente a frente"><g class="me"><g class="asa"><path class="a" d="M60.9 214.4C60.1 213.7 60.0 213.0 60.5 211.5C60.7 210.8 60.9 209.6 61.0 208.8C61.1 208.1 61.3 207.0 61.5 206.5C61.7 205.9 61.9 204.9 62.0 204.2C62.1 203.5 62.3 202.4 62.6 201.7C62.8 201.0 63.3 199.4 63.7 198.1C64.1 196.8 64.7 195.0 65.0 194.1C65.4 193.2 65.9 191.8 66.2 191.1C67.4 187.5 72.0 178.7 73.4 177.2C73.6 176.9 74.2 176.1 74.8 175.2C75.3 174.4 76.1 173.4 76.5 172.9C76.9 172.5 77.6 171.5 78.1 170.8C79.2 169.1 87.1 161.2 88.8 160.1C89.5 159.6 90.5 158.9 91.0 158.5C91.5 158.0 92.8 157.1 93.8 156.5C100.0 152.8 100.3 149.4 94.7 147.8C94.0 147.7 92.9 147.2 92.3 146.8C91.7 146.5 90.8 146.0 90.3 145.8C89.8 145.6 89.0 145.2 88.5 144.9C87.9 144.6 86.9 144.1 86.2 143.8C84.5 143.0 77.8 138.7 75.3 136.8C72.4 134.6 70.4 134.7 69.7 137.1C69.2 139.3 68.6 139.8 67.4 139.8C66.2 139.8 64.8 139.0 59.8 135.6C58.7 134.9 57.2 133.8 56.3 133.2C55.4 132.6 53.9 131.5 53.0 130.6C52.1 129.7 50.8 128.6 50.1 128.2C48.4 127.0 43.8 122.4 42.3 120.4C41.7 119.5 40.3 117.9 39.2 116.8C38.2 115.7 36.9 114.2 36.5 113.5C36.0 112.8 35.3 111.8 34.8 111.3C33.4 109.6 29.6 104.1 28.3 101.8C27.9 101.0 26.8 99.2 25.9 97.9C25.1 96.6 24.1 95.1 23.8 94.5C23.5 93.9 22.4 91.8 21.4 89.8C20.4 87.9 19.1 85.3 18.7 84.2C18.2 83.0 17.5 81.3 17.0 80.4C16.5 79.5 15.8 77.8 15.3 76.7C14.9 75.5 14.0 73.3 13.3 71.7C12.1 68.7 10.0 62.6 10.0 62.1C10.0 61.9 9.6 60.4 9.0 58.8C8.5 57.1 7.8 54.9 7.5 53.9C7.2 52.9 6.8 51.3 6.5 50.4C6.2 49.5 6.0 48.6 6.0 48.4C6.0 48.2 5.8 47.3 5.5 46.4C4.5 42.8 4.3 42.0 4.0 40.5C3.8 39.6 3.6 38.6 3.4 38.2C3.3 37.8 3.1 37.2 3.1 36.7C3.0 36.3 2.8 35.3 2.6 34.6C2.4 33.4 2.3 32.6 2.3 28.4C2.3 21.9 2.3 22.0 6.1 22.0C9.0 22.0 9.5 22.3 10.3 24.1C11.3 26.2 12.7 26.4 14.6 25.0C15.7 24.1 15.7 24.1 18.8 24.0C21.2 24.0 22.1 24.0 22.8 24.2C23.3 24.4 24.6 24.7 25.6 25.0C26.6 25.3 27.6 25.6 27.9 25.6C28.1 25.7 28.9 25.9 29.7 26.0C30.4 26.1 32.1 26.5 33.5 27.0C34.9 27.4 36.6 27.9 37.2 28.0C37.9 28.1 39.1 28.5 39.9 28.8C40.7 29.0 43.3 29.9 45.7 30.7C48.0 31.5 50.7 32.5 51.8 32.9C52.8 33.3 54.2 33.9 54.9 34.2C55.6 34.4 56.7 34.8 57.2 35.1C57.8 35.3 59.4 36.0 60.9 36.6C64.3 38.0 78.5 45.1 81.7 47.0C83.0 47.8 84.5 48.7 85.0 48.9C85.5 49.2 86.7 49.8 87.6 50.4C88.5 51.0 89.6 51.7 90.1 51.9C91.4 52.7 94.9 54.9 97.5 56.6C98.8 57.5 100.3 58.6 100.9 58.9C101.5 59.3 102.4 60.0 103.0 60.4C103.5 60.9 105.1 62.0 106.5 63.0C111.4 66.2 118.0 72.7 120.9 77.1C122.1 78.9 123.5 80.6 125.7 82.6C127.2 84.0 127.8 84.5 131.4 87.1C133.5 88.7 135.6 90.7 136.2 91.8C136.6 92.7 138.1 94.8 138.9 95.9C139.3 96.3 139.7 97.0 140.0 97.5C140.2 98.0 140.7 98.9 141.0 99.5C141.4 100.1 141.8 101.1 142.0 101.7C142.2 102.3 142.6 103.2 142.9 103.7C143.8 104.9 143.9 105.2 144.0 107.2C144.1 108.5 144.3 109.4 144.7 110.8C145.3 112.7 145.4 112.9 145.5 115.9C145.6 117.7 145.7 119.5 145.7 119.9C145.8 120.4 145.7 121.4 145.6 122.2C145.4 123.0 145.3 124.5 145.2 125.7C145.1 126.8 144.8 128.6 144.6 129.7C143.8 133.1 143.9 134.3 145.7 138.3C147.1 141.5 148.0 142.8 152.1 146.9C155.3 150.1 155.7 150.6 156.3 151.7C157.6 154.5 156.9 156.8 154.1 158.2C149.2 160.7 148.7 161.9 150.5 166.5C151.3 168.4 151.3 169.6 150.6 171.4C150.3 172.3 149.9 173.5 149.8 174.2C149.3 176.4 148.5 178.3 147.3 180.1C146.1 181.8 146.1 181.6 146.0 186.0C145.9 190.5 145.9 190.4 144.5 192.7C142.6 195.9 142.4 195.9 137.2 195.9C133.4 195.9 133.4 195.9 131.9 195.3C129.2 194.2 128.6 194.3 126.7 195.8C124.4 197.7 123.6 197.9 119.4 197.9C115.8 197.9 115.7 197.9 114.3 197.4C111.2 196.4 108.3 196.9 105.7 199.0C105.3 199.4 104.1 200.2 103.0 201.0C101.9 201.8 100.0 203.3 98.4 204.7C95.5 207.4 94.9 207.9 93.4 208.2C91.2 208.8 90.2 207.9 89.9 204.8C89.7 203.2 87.7 200.5 86.5 200.2C84.4 199.6 80.7 201.2 76.2 204.8C75.1 205.7 73.5 206.8 72.7 207.5C71.8 208.1 70.5 209.2 69.7 209.9C68.9 210.6 67.8 211.5 67.1 211.9C66.5 212.4 65.7 212.9 65.3 213.2C63.3 215.2 62.0 215.5 60.9 214.4ZM122.7 161.4C126.7 159.5 128.0 158.4 128.0 157.0C128.0 155.4 127.3 154.8 124.7 154.4C120.5 153.8 118.7 154.4 118.6 156.3C118.5 161.1 119.8 162.8 122.7 161.4Z"/><path class="t" d="M92.9 205.0C92.1 204.5 91.8 203.5 91.9 202.0C92.0 201.4 92.1 199.2 92.1 197.2C92.3 192.4 92.3 192.3 95.9 187.0C103.8 175.1 114.0 166.2 127.8 159.2C131.1 157.5 132.0 156.4 131.0 155.1C130.4 154.3 129.5 154.1 125.8 154.0C120.6 153.8 118.7 153.6 116.5 152.9C115.0 152.5 113.7 152.3 111.9 152.1C108.9 151.8 107.9 151.6 106.3 151.0C105.6 150.7 104.2 150.3 103.1 150.0C102.0 149.7 100.4 149.2 99.5 148.9C98.6 148.5 97.4 148.1 96.7 147.9C94.5 147.2 87.3 143.9 84.7 142.4C80.1 139.7 69.3 129.2 66.1 124.3C65.3 123.2 64.0 121.4 63.2 120.4C61.4 118.3 60.7 117.3 59.8 115.6C59.4 114.9 58.7 113.8 58.2 113.1C56.8 111.1 56.6 110.7 56.0 109.0C55.3 107.0 55.2 106.8 53.8 104.7C52.1 102.1 48.8 95.5 47.9 92.8C47.5 91.6 47.0 89.9 46.7 89.2C46.4 88.4 46.0 87.1 45.8 86.3C45.6 85.6 44.8 83.6 44.2 82.1C42.6 78.3 42.4 77.7 42.1 75.8C41.9 75.0 41.6 73.6 41.3 72.9C41.0 72.2 40.7 71.2 40.5 70.7C40.3 70.3 40.1 68.9 39.9 67.7C39.7 66.0 39.5 65.2 38.9 63.6C38.3 62.1 38.1 61.2 38.0 59.9C37.6 56.5 37.5 55.7 37.1 54.3C36.1 51.4 36.5 49.4 38.3 48.5C40.0 47.6 46.6 47.9 50.0 48.9C51.4 49.4 52.7 49.6 54.8 49.8C57.9 50.2 59.0 50.4 60.7 51.1C61.4 51.3 62.9 51.7 64.1 51.9C65.4 52.1 66.9 52.5 67.4 52.7C68.0 52.9 69.5 53.4 70.8 53.8C72.2 54.3 73.7 54.8 74.4 55.1C75.0 55.3 76.1 55.6 76.9 55.8C77.6 56.0 79.3 56.6 80.5 57.1C81.8 57.6 82.9 58.0 83.0 58.0C83.1 58.0 84.2 58.4 85.5 58.9C86.7 59.4 88.1 59.9 88.6 60.0C89.9 60.4 90.8 60.8 92.7 62.0C93.7 62.6 96.1 63.9 98.0 64.8C101.7 66.6 102.2 66.9 103.9 68.1C105.1 69.0 106.0 69.5 107.6 70.1C109.5 70.8 113.3 72.8 114.9 74.0C115.8 74.6 117.1 75.5 117.7 76.0C119.1 76.9 119.6 77.5 122.0 80.3C124.1 82.9 125.2 83.9 127.1 85.4C135.3 91.8 139.4 97.4 142.4 106.5C143.9 110.9 143.9 110.7 143.8 125.0C143.7 138.5 143.7 137.6 145.2 140.5C146.3 142.5 147.0 143.5 149.1 145.6C156.2 153.1 156.4 154.5 150.9 157.7C147.9 159.5 147.3 161.5 148.7 165.6C149.6 168.3 149.6 169.4 148.8 171.8C148.5 172.8 148.0 174.3 147.7 175.2C147.3 176.4 146.8 177.5 146.0 178.9C144.4 181.7 144.2 182.4 144.0 186.2C143.8 191.2 142.9 192.7 139.9 193.6C138.8 193.9 133.9 193.9 131.8 193.5C131.1 193.4 129.8 193.3 128.1 193.4C125.8 193.5 125.2 193.5 123.8 193.2C121.9 192.8 121.5 192.8 119.4 193.4C118.7 193.6 117.2 193.9 116.1 194.1C115.0 194.2 113.3 194.6 112.3 194.9C111.4 195.2 109.9 195.6 109.0 195.8C107.1 196.2 106.2 196.6 104.4 198.0C103.6 198.5 102.4 199.4 101.6 199.9C100.9 200.4 99.4 201.6 98.2 202.6C95.2 205.3 94.1 205.8 92.9 205.0Z"/><path class="f" d="M80.0 220.3C80.2 219.8 80.7 218.3 81.0 217.2C81.4 216.0 81.7 214.7 82.0 213.5C82.3 212.3 82.7 211.1 83.0 209.8C83.4 208.6 83.7 207.4 84.2 206.2C84.6 204.9 85.3 203.7 85.7 202.5C86.2 201.3 86.4 200.1 86.9 198.8C87.4 197.6 88.0 196.4 88.6 195.2C89.2 193.9 89.9 192.7 90.6 191.5C91.3 190.3 92.0 189.1 92.8 187.8C93.5 186.6 94.3 185.4 95.2 184.2C96.1 183.0 97.0 181.8 97.9 180.6C98.9 179.4 99.9 178.2 100.9 177.0C102.0 175.8 103.0 174.6 104.2 173.4C105.4 172.3 106.6 171.1 107.8 170.0C109.0 169.0 110.3 168.0 111.5 167.1C112.7 166.1 113.9 165.2 115.2 164.3C116.4 163.4 117.7 162.7 118.8 161.8C119.9 160.9 120.8 159.7 121.8 158.8C122.7 158.0 123.6 157.2 124.7 156.8C125.8 156.4 127.3 156.4 128.3 156.3C129.3 156.2 130.2 156.1 130.6 156.1L130.6 156.1C130.1 156.1 128.5 156.2 127.3 156.4C126.2 156.5 124.9 157.0 123.7 156.9C122.4 156.7 121.2 155.8 120.0 155.5C118.8 155.2 117.6 155.2 116.3 155.0C115.1 154.8 113.9 154.8 112.7 154.5C111.4 154.3 110.2 153.9 109.0 153.7C107.8 153.4 106.6 153.2 105.3 152.9C104.1 152.6 102.9 152.0 101.7 151.6C100.4 151.3 99.2 151.1 98.0 150.7C96.8 150.4 95.6 150.1 94.3 149.7C93.1 149.3 91.9 148.8 90.7 148.3C89.4 147.8 88.2 147.1 87.0 146.5C85.8 145.9 84.6 145.3 83.3 144.8C82.1 144.2 80.9 143.7 79.7 143.1C78.4 142.5 77.1 142.1 76.0 141.4C74.9 140.6 73.8 139.8 72.9 138.8C71.9 137.8 71.4 136.4 70.3 135.3C69.3 134.2 67.9 133.2 66.7 132.1C65.4 131.1 64.2 130.0 63.0 128.9C61.8 127.8 60.8 126.6 59.6 125.4C58.5 124.2 57.2 123.0 56.1 121.8C55.0 120.6 54.1 119.4 53.1 118.2C52.1 117.0 51.1 115.9 50.2 114.7C49.2 113.5 48.2 112.2 47.3 111.0C46.4 109.8 45.7 108.7 44.9 107.5C44.0 106.3 43.2 105.1 42.4 103.8C41.6 102.6 40.9 101.4 40.2 100.2C39.4 98.9 38.8 97.7 38.0 96.5C37.3 95.3 36.6 94.1 35.9 92.8C35.2 91.6 34.7 90.4 34.0 89.2C33.4 87.9 32.7 86.7 32.1 85.5C31.5 84.3 31.0 83.1 30.4 81.8C29.8 80.6 29.3 79.4 28.8 78.2C28.3 76.9 27.7 75.7 27.1 74.5C26.6 73.3 26.1 72.1 25.6 70.8C25.1 69.6 24.8 68.4 24.3 67.2C23.8 65.9 23.3 64.7 22.8 63.5C22.4 62.3 21.9 61.1 21.5 59.8C21.1 58.6 20.8 57.4 20.3 56.2C19.9 54.9 19.4 53.7 19.0 52.5C18.6 51.3 18.4 50.1 18.0 48.8C17.6 47.6 17.2 46.4 16.9 45.2C16.5 43.9 16.2 42.7 15.9 41.5C15.6 40.3 15.2 39.1 14.9 37.8C14.6 36.6 14.5 35.4 14.2 34.2C13.9 32.9 13.3 31.7 13.1 30.5C12.8 29.3 12.8 28.1 12.6 26.8C12.5 25.6 12.3 24.4 12.1 23.2C11.9 21.9 11.6 20.7 11.4 19.5C11.1 18.3 10.7 17.0 10.6 15.8C10.4 14.7 10.5 13.0 10.6 12.4C10.6 11.8 10.7 12.1 10.7 12.1L11.4 11.8C11.9 11.8 13.5 11.8 14.7 11.8C15.8 11.9 17.1 12.0 18.3 12.1C19.6 12.2 20.8 12.4 22.0 12.5C23.2 12.7 24.4 12.8 25.7 12.9C26.9 13.1 28.1 13.2 29.3 13.4C30.6 13.6 31.8 14.0 33.0 14.2C34.2 14.5 35.4 14.7 36.7 15.0C37.9 15.2 39.1 15.3 40.3 15.6C41.6 15.8 42.8 16.1 44.0 16.4C45.2 16.7 46.4 17.1 47.7 17.4C48.9 17.8 50.1 18.1 51.3 18.5C52.6 18.8 53.8 19.2 55.0 19.6C56.2 19.9 57.4 20.3 58.7 20.6C59.9 21.0 61.1 21.4 62.3 21.8C63.6 22.3 64.8 22.8 66.0 23.2C67.2 23.7 68.4 24.1 69.7 24.6C70.9 25.1 72.1 25.5 73.3 26.1C74.6 26.6 75.8 27.1 77.0 27.7C78.2 28.2 79.4 28.7 80.7 29.3C81.9 29.8 83.1 30.3 84.3 30.8C85.6 31.4 86.8 32.0 88.0 32.6C89.2 33.2 90.4 33.9 91.7 34.5C92.9 35.1 94.1 35.6 95.3 36.2C96.6 36.9 97.8 37.6 99.0 38.3C100.2 38.9 101.4 39.6 102.7 40.3C103.9 40.9 105.1 41.5 106.3 42.2C107.6 42.9 108.8 43.8 110.0 44.6C111.2 45.3 112.4 46.0 113.7 46.7C114.9 47.5 116.1 48.3 117.3 49.1C118.6 49.8 119.8 50.6 121.0 51.5C122.2 52.3 123.4 53.1 124.7 54.0C125.9 54.8 127.1 55.7 128.3 56.6C129.6 57.5 130.8 58.3 132.0 59.2C133.2 60.1 134.8 61.4 135.7 62.0C136.5 62.7 136.9 63.0 137.1 63.1L137.9 63.9C138.4 64.4 140.1 66.0 141.2 67.2C142.3 68.3 143.5 69.6 144.5 70.8C145.4 72.1 146.2 73.3 147.0 74.5C147.8 75.7 148.5 76.9 149.2 78.2C149.8 79.4 150.4 80.6 150.9 81.8C151.5 83.1 152.0 84.3 152.4 85.5C152.9 86.7 153.3 87.9 153.6 89.2C153.9 90.4 154.1 91.6 154.4 92.8C154.6 94.1 154.8 95.3 154.9 96.5C155.1 97.7 155.2 98.9 155.3 100.2C155.5 101.4 155.6 102.6 155.7 103.8C155.8 105.1 155.8 106.3 155.8 107.5C155.7 108.7 155.5 109.9 155.4 111.2C155.2 112.4 155.1 113.8 155.0 114.8C154.9 115.9 154.9 117.1 154.8 117.6L154.8 118.4C154.7 118.9 154.5 120.5 154.3 121.7C154.2 122.8 153.9 124.1 153.9 125.3C153.9 126.6 154.1 127.8 154.4 129.0C154.8 130.2 155.4 131.4 156.1 132.7C156.8 133.9 157.7 135.1 158.6 136.3C159.5 137.6 160.3 138.8 161.3 140.0C162.3 141.2 163.3 142.4 164.4 143.7C165.5 144.9 166.8 146.1 167.8 147.3C168.9 148.5 170.3 150.2 170.8 150.9C171.4 151.6 171.1 151.5 171.2 151.6L171.4 152.4C171.3 152.9 171.6 154.6 171.2 155.7C170.7 156.7 169.5 157.8 168.5 158.5C167.4 159.2 166.0 159.5 164.8 160.1C163.6 160.7 162.0 161.2 161.3 162.1C160.6 163.1 160.3 164.5 160.5 165.7C160.6 166.9 161.6 168.1 162.2 169.3C162.7 170.6 163.5 171.8 163.6 173.0C163.7 174.2 163.4 175.5 162.9 176.7C162.4 177.9 160.9 179.0 160.6 180.2C160.2 181.4 161.0 182.6 160.7 183.8C160.5 185.1 159.9 186.3 159.3 187.5C158.6 188.7 157.3 190.0 156.7 191.2C156.2 192.4 156.1 194.0 155.9 194.8C155.8 195.5 155.9 195.5 155.8 195.6L155.8 196.4C155.8 196.9 155.9 198.5 155.8 199.7C155.8 200.8 155.7 202.1 155.5 203.3C155.3 204.6 155.1 206.0 154.4 207.0C153.7 208.0 152.3 208.9 151.2 209.5C150.0 210.0 148.7 210.2 147.5 210.4C146.3 210.5 145.1 210.5 143.8 210.4C142.6 210.4 141.4 210.3 140.2 210.0C138.9 209.7 137.7 209.4 136.5 208.9C135.3 208.4 134.1 207.6 132.8 207.1C131.6 206.6 130.4 206.1 129.2 205.8C127.9 205.5 126.7 205.3 125.5 205.2C124.3 205.1 123.1 205.2 121.8 205.3C120.6 205.5 119.4 205.7 118.2 206.1C116.9 206.4 115.7 206.8 114.5 207.3C113.3 207.8 112.1 208.3 110.8 209.0C109.6 209.6 108.4 210.3 107.2 211.1C105.9 211.9 104.7 212.7 103.5 213.5C102.3 214.4 101.1 215.2 99.8 216.1C98.6 217.0 97.4 218.0 96.2 218.8C95.0 219.6 93.3 220.4 92.7 220.8C92.1 221.1 92.4 220.9 92.4 220.9"/></g></g><g class="md"><g class="asa"><path class="a" d="M286.9 214.4C286.0 214.1 285.7 214.0 284.4 212.9C283.8 212.4 282.7 211.6 282.0 211.1C281.4 210.7 280.2 209.8 279.5 209.1C278.8 208.4 277.7 207.6 277.2 207.2C276.7 206.9 275.7 206.1 274.9 205.5C273.4 204.3 272.9 204.0 271.1 203.7C269.1 203.4 268.7 203.1 268.2 201.3C266.7 197.0 264.6 195.6 262.6 197.7C262.1 198.2 261.6 199.0 261.4 199.4C261.1 200.3 261.1 200.1 261.7 202.8C262.9 207.9 262.6 209.5 260.6 209.5C259.6 209.5 258.9 209.2 257.5 208.0C256.9 207.4 255.8 206.5 255.0 206.0C254.2 205.4 253.0 204.5 252.3 203.8C251.6 203.2 250.4 202.3 249.7 201.8C248.9 201.2 247.8 200.5 247.2 200.0C243.4 197.1 243.0 196.9 240.8 197.0C239.6 197.1 238.8 197.2 238.1 197.5C237.2 197.8 236.6 197.9 233.7 198.0C228.2 198.2 226.8 198.0 225.1 196.5C223.4 195.1 222.0 194.8 220.1 195.5C218.5 196.1 211.3 196.1 210.1 195.5C207.6 194.4 207.1 193.3 207.0 188.3C206.9 183.8 206.5 182.4 204.7 180.2C203.4 178.6 203.1 177.9 203.0 175.8C202.9 174.0 202.7 173.4 201.9 172.4C200.4 170.4 200.5 168.9 202.2 165.5C203.7 162.3 203.2 161.2 198.9 159.0C193.4 156.2 193.6 154.0 199.9 147.5C202.1 145.3 203.6 143.6 204.2 142.7C204.8 141.9 205.5 140.9 205.8 140.4C207.4 138.2 207.9 136.3 207.9 132.6C207.9 129.4 207.9 129.2 207.5 128.2C207.0 127.0 206.8 113.4 207.2 111.8C207.4 111.3 207.6 110.4 207.7 109.8C209.9 101.3 213.1 95.4 218.6 89.8C220.7 87.8 222.0 86.6 223.0 86.0C225.0 84.6 229.2 80.4 230.1 78.7C232.0 75.3 236.3 70.0 238.8 68.2C239.5 67.7 240.6 66.7 241.3 66.1C242.5 65.0 243.8 64.0 249.0 60.6C249.9 60.0 251.3 59.0 252.2 58.3C253.7 57.3 255.5 56.1 262.6 51.6C263.6 51.0 265.0 50.2 265.7 49.8C266.4 49.5 267.5 48.9 268.2 48.4C268.9 48.0 270.1 47.4 270.9 47.0C271.6 46.6 273.0 45.8 273.9 45.3C276.4 43.7 282.1 40.8 285.4 39.4C287.1 38.7 289.3 37.7 290.4 37.2C291.5 36.7 292.8 36.2 293.2 36.0C293.7 35.8 294.6 35.4 295.3 35.1C296.0 34.8 297.0 34.4 297.5 34.3C298.0 34.1 299.2 33.6 300.1 33.3C301.0 32.9 302.2 32.4 302.7 32.3C303.2 32.1 304.9 31.5 306.4 31.0C309.7 29.9 314.8 28.2 317.4 27.5C318.4 27.2 320.0 26.8 320.9 26.5C321.8 26.2 322.7 26.0 322.9 26.0C323.1 26.0 324.0 25.8 324.9 25.5C325.8 25.2 326.7 25.0 326.9 25.0C327.1 25.0 327.9 24.8 328.6 24.6C329.7 24.2 330.5 24.1 332.8 24.0C337.1 23.7 337.0 23.7 338.2 24.5C340.1 25.7 341.3 25.4 342.6 23.4C343.4 22.2 344.0 22.0 346.2 22.0C349.8 22.0 349.7 21.7 349.7 30.1C349.7 37.0 349.6 37.4 348.6 41.0C348.4 41.7 348.2 42.9 348.0 43.8C347.8 44.6 347.6 45.5 347.5 45.8C347.4 46.0 347.2 46.9 347.0 47.6C346.6 49.3 346.2 51.0 345.1 54.4C344.6 56.0 344.1 57.7 344.0 58.2C343.9 58.8 343.4 60.3 342.9 61.7C342.4 63.0 341.8 64.9 341.5 65.8C341.1 66.8 340.5 68.6 340.0 69.9C339.5 71.2 339.0 72.5 338.8 72.9C338.7 73.3 338.1 74.9 337.3 76.5C336.6 78.1 335.8 80.0 335.6 80.7C334.9 82.4 329.6 93.0 328.3 95.2C325.9 99.2 324.0 102.3 322.8 104.1C321.0 106.6 319.5 108.8 318.2 110.7C317.6 111.6 316.6 112.9 316.0 113.6C315.4 114.2 314.3 115.5 313.7 116.4C312.0 118.7 301.8 128.9 300.0 130.2C299.2 130.6 298.1 131.5 297.5 132.0C295.0 134.2 288.3 138.6 286.9 139.0C285.3 139.4 284.3 138.7 283.7 136.7C282.9 134.0 281.4 133.9 278.1 136.3C273.7 139.6 268.4 142.7 265.8 143.5C265.1 143.7 264.0 144.2 263.3 144.5C262.6 144.8 261.2 145.4 260.2 145.7C259.1 146.1 257.8 146.6 257.2 146.9C256.6 147.2 255.6 147.6 255.0 147.8C252.8 148.6 251.7 149.8 251.7 151.3C251.7 152.5 254.4 155.4 256.8 156.8C257.5 157.3 258.5 158.0 259.0 158.5C259.5 158.9 260.5 159.6 261.1 160.1C263.2 161.4 272.7 170.9 274.0 172.8C274.3 173.3 275.0 174.3 275.5 174.9C277.7 177.6 282.2 185.7 283.7 189.6C284.0 190.2 284.5 191.4 284.8 192.2C285.4 193.7 287.4 199.8 288.4 203.0C288.6 203.8 288.9 205.0 289.0 205.7C289.1 206.4 289.3 207.4 289.5 208.0C290.0 209.4 290.1 212.5 289.7 213.3C289.1 214.4 288.1 214.8 286.9 214.4ZM232.2 161.7C233.0 161.4 233.6 160.7 233.8 159.5C234.0 159.0 234.2 158.0 234.3 157.4C235.1 154.5 234.3 153.9 229.7 153.7C224.0 153.5 222.3 154.1 222.3 156.3C222.3 157.5 222.7 157.9 225.0 158.9C226.0 159.4 227.5 160.1 228.3 160.6C230.4 161.8 231.1 162.0 232.2 161.7Z"/><path class="n" d="M256.9 205.6C255.8 205.1 255.4 204.8 251.0 201.4C245.1 196.9 244.8 196.8 238.8 194.8C231.1 192.3 229.5 192.2 220.2 194.1C216.4 194.9 212.1 194.8 210.5 194.0C208.9 193.2 208.5 192.2 208.2 188.0C207.9 183.5 207.6 182.4 205.8 179.6C204.8 178.1 204.6 177.5 204.2 175.4C204.1 174.4 203.8 173.4 203.2 172.2C202.1 169.9 202.1 168.7 203.2 166.2C204.8 162.2 204.1 160.4 200.2 158.3C195.3 155.7 195.5 153.6 201.0 147.9C208.6 140.1 210.2 136.2 208.8 129.0C208.0 124.7 208.2 112.8 209.2 109.1C211.7 99.4 216.0 92.9 223.8 86.7C225.0 85.8 226.8 84.2 227.9 83.2C234.7 76.7 252.6 66.6 269.0 60.1C282.7 54.6 291.5 52.2 303.8 50.5C314.5 49.0 315.6 49.9 313.9 58.1C308.7 83.5 297.9 108.5 284.7 125.3C282.2 128.6 281.8 129.2 281.8 130.2C281.8 130.9 281.8 130.8 284.0 132.9C285.3 134.0 284.9 135.5 282.8 137.2C278.6 140.8 270.9 145.5 266.2 147.3C265.2 147.7 263.1 148.5 261.6 149.2C249.1 154.5 248.5 154.7 240.6 156.2C236.4 157.1 235.7 157.3 235.1 158.0C234.0 159.4 234.8 160.7 238.3 163.1C246.5 168.8 254.1 176.4 259.6 184.7C265.0 192.9 265.5 194.7 262.4 196.2C260.1 197.2 259.5 198.6 260.1 201.3C261.0 204.8 259.4 206.8 256.9 205.6ZM228.9 158.5C230.1 157.8 230.5 156.0 229.7 155.1C228.6 153.9 224.8 154.0 223.4 155.2C221.5 157.1 226.5 160.0 228.9 158.5Z"/><path class="f" d="M272.7 220.6C272.4 220.1 271.8 218.5 271.4 217.3C271.0 216.2 270.8 214.9 270.5 213.7C270.1 212.4 269.8 211.2 269.4 210.0C269.0 208.8 268.5 207.6 268.0 206.3C267.5 205.1 266.9 203.9 266.4 202.7C265.9 201.4 265.5 200.2 265.0 199.0C264.5 197.8 264.0 196.6 263.5 195.3C262.9 194.1 262.4 192.9 261.7 191.7C261.0 190.5 260.2 189.3 259.5 188.1C258.7 186.9 257.9 185.7 257.0 184.5C256.2 183.3 255.4 182.2 254.5 181.0C253.6 179.8 252.7 178.5 251.7 177.3C250.6 176.2 249.5 175.1 248.4 174.0C247.2 172.9 246.1 171.8 245.0 170.8C243.8 169.8 242.6 168.8 241.5 167.9C240.3 167.0 239.4 166.1 238.3 165.2C237.1 164.4 235.8 163.6 234.7 162.7C233.5 161.8 232.3 160.8 231.3 159.8C230.4 158.8 230.1 157.4 229.1 156.8C228.1 156.2 226.7 156.3 225.5 156.1C224.3 156.0 222.6 156.1 222.0 156.1C221.3 156.1 221.6 156.1 221.6 156.1L221.6 156.1C222.1 156.1 223.7 156.0 224.8 156.1C226.0 156.2 227.3 156.6 228.5 156.5C229.7 156.4 230.9 155.7 232.2 155.4C233.4 155.1 234.6 154.8 235.8 154.5C237.1 154.3 238.3 154.2 239.5 154.0C240.7 153.8 241.9 153.5 243.2 153.3C244.4 153.0 245.6 152.9 246.8 152.5C248.0 152.2 249.1 151.6 250.3 151.2C251.5 150.9 252.8 150.9 254.0 150.6C255.2 150.3 256.4 149.8 257.7 149.3C258.9 148.8 260.1 148.3 261.3 147.8C262.6 147.3 263.8 146.8 265.0 146.3C266.2 145.7 267.4 145.2 268.7 144.7C269.9 144.1 271.1 143.6 272.3 143.1C273.6 142.5 274.8 142.0 276.0 141.4C277.2 140.7 278.6 140.2 279.5 139.3C280.4 138.4 280.7 137.0 281.5 135.9C282.3 134.9 283.5 133.9 284.6 133.0C285.6 132.1 286.5 131.4 287.6 130.4C288.7 129.5 290.0 128.3 291.1 127.2C292.2 126.1 293.3 125.2 294.3 124.1C295.4 123.0 296.4 121.7 297.4 120.5C298.4 119.3 299.5 118.1 300.4 116.9C301.4 115.7 302.3 114.6 303.2 113.4C304.1 112.3 305.0 111.2 305.8 110.0C306.7 108.8 307.5 107.5 308.3 106.3C309.1 105.1 309.8 104.0 310.6 102.8C311.3 101.6 312.0 100.4 312.8 99.2C313.5 98.0 314.3 96.7 315.0 95.5C315.7 94.3 316.3 93.1 317.0 91.8C317.6 90.6 318.3 89.3 319.0 88.2C319.6 87.0 320.2 85.9 320.7 84.8C321.3 83.6 321.8 82.4 322.3 81.2C322.9 80.0 323.5 78.7 324.0 77.5C324.5 76.3 325.0 75.1 325.5 73.8C326.0 72.6 326.5 71.4 327.0 70.2C327.4 68.9 327.8 67.7 328.3 66.5C328.8 65.3 329.4 64.1 329.9 62.8C330.3 61.6 330.7 60.4 331.1 59.2C331.5 57.9 332.0 56.7 332.4 55.5C332.8 54.3 333.1 53.1 333.5 51.8C333.8 50.6 334.4 49.4 334.7 48.2C335.1 46.9 335.2 45.7 335.5 44.5C335.8 43.3 336.3 42.1 336.7 40.8C337.0 39.6 337.2 38.4 337.4 37.2C337.7 35.9 338.1 34.7 338.4 33.5C338.7 32.3 339.0 31.1 339.3 29.8C339.5 28.6 339.8 27.4 340.0 26.2C340.2 24.9 340.2 23.7 340.5 22.5C340.7 21.3 341.2 20.1 341.5 18.8C341.7 17.6 341.7 16.3 341.8 15.2C342.0 14.0 342.3 12.7 342.5 12.1C342.6 11.6 342.6 12.0 342.7 12.0L342.6 11.9C342.1 11.9 340.5 11.8 339.3 11.8C338.2 11.8 336.9 11.9 335.7 11.9C334.4 12.0 333.2 12.2 332.0 12.3C330.8 12.5 329.6 12.6 328.3 12.7C327.1 12.9 325.9 13.1 324.7 13.3C323.4 13.5 322.2 13.7 321.0 13.9C319.8 14.1 318.6 14.2 317.3 14.5C316.1 14.7 314.9 15.0 313.7 15.3C312.4 15.6 311.2 15.9 310.0 16.2C308.8 16.5 307.6 16.8 306.3 17.1C305.1 17.4 303.9 17.8 302.7 18.1C301.4 18.4 300.2 18.7 299.0 19.1C297.8 19.4 296.6 19.8 295.3 20.2C294.1 20.6 292.9 21.0 291.7 21.4C290.4 21.8 289.2 22.2 288.0 22.6C286.8 23.1 285.6 23.6 284.3 24.1C283.1 24.5 281.9 25.0 280.7 25.5C279.4 25.9 278.2 26.4 277.0 26.9C275.8 27.4 274.6 28.0 273.3 28.6C272.1 29.1 270.9 29.7 269.7 30.2C268.4 30.8 267.2 31.3 266.0 31.9C264.8 32.5 263.6 33.1 262.3 33.7C261.1 34.3 259.9 34.9 258.7 35.6C257.4 36.2 256.2 36.7 255.0 37.4C253.8 38.1 252.6 38.9 251.3 39.6C250.1 40.3 248.9 40.9 247.7 41.5C246.4 42.2 245.2 42.9 244.0 43.6C242.8 44.4 241.6 45.1 240.3 45.8C239.1 46.6 237.9 47.3 236.7 48.1C235.4 48.9 234.2 49.9 233.0 50.7C231.8 51.4 230.6 52.0 229.3 52.8C228.1 53.6 226.9 54.6 225.7 55.5C224.4 56.4 223.2 57.1 222.0 58.0C220.8 58.9 219.4 59.9 218.3 60.8C217.2 61.7 215.9 63.0 215.4 63.4L214.6 64.2C214.1 64.7 212.7 65.9 211.6 67.0C210.5 68.1 209.2 69.4 208.2 70.7C207.2 71.9 206.4 73.1 205.5 74.3C204.7 75.6 204.0 76.8 203.4 78.0C202.7 79.2 202.1 80.4 201.6 81.7C201.0 82.9 200.6 84.1 200.1 85.3C199.7 86.6 199.2 87.8 198.9 89.0C198.5 90.2 198.3 91.4 198.1 92.7C197.8 93.9 197.5 95.1 197.3 96.3C197.1 97.6 196.9 98.8 196.8 100.0C196.8 101.2 196.8 102.4 196.8 103.7C196.8 104.9 196.8 106.1 196.8 107.3C196.8 108.6 196.8 109.8 196.8 111.0C196.9 112.2 197.1 113.6 197.2 114.7C197.3 115.8 197.4 117.1 197.4 117.6L197.6 118.4C197.6 118.9 197.8 120.5 197.9 121.7C197.9 122.8 198.0 124.1 198.0 125.3C198.0 126.6 197.9 127.8 197.7 129.0C197.5 130.2 197.1 131.4 196.6 132.7C196.0 133.9 195.1 135.1 194.3 136.3C193.4 137.6 192.3 138.8 191.3 140.0C190.3 141.2 189.3 142.3 188.2 143.5C187.1 144.6 185.9 145.8 184.8 147.0C183.7 148.2 182.3 149.9 181.7 150.6C181.1 151.4 181.4 151.4 181.4 151.6L181.2 152.4C181.2 152.9 180.8 154.6 181.3 155.7C181.8 156.7 183.1 157.9 184.2 158.6C185.3 159.4 186.7 159.5 187.8 160.2C189.0 160.8 190.5 161.5 191.1 162.5C191.7 163.5 191.6 165.0 191.4 166.2C191.2 167.4 190.4 168.6 189.9 169.8C189.4 171.1 188.4 172.3 188.3 173.5C188.3 174.7 188.9 175.9 189.5 177.1C190.0 178.3 191.3 179.5 191.6 180.7C191.9 181.9 191.1 183.1 191.4 184.3C191.7 185.6 192.7 186.8 193.5 188.0C194.3 189.2 195.4 190.5 195.9 191.7C196.5 192.8 196.5 194.5 196.6 195.1C196.7 195.7 196.6 195.2 196.6 195.3L196.7 196.1C196.8 196.6 196.8 198.2 196.8 199.3C196.9 200.5 196.7 201.8 196.9 203.0C197.0 204.2 197.0 205.6 197.6 206.7C198.3 207.7 199.7 208.8 200.8 209.4C202.0 210.0 203.3 210.2 204.5 210.3C205.7 210.5 206.9 210.4 208.2 210.3C209.4 210.3 210.6 210.2 211.8 210.0C213.1 209.8 214.3 209.6 215.5 209.2C216.7 208.8 217.9 208.0 219.2 207.5C220.4 207.0 221.6 206.4 222.8 206.0C224.1 205.6 225.3 205.4 226.5 205.2C227.7 205.1 228.9 205.2 230.2 205.3C231.4 205.4 232.6 205.6 233.8 205.9C235.1 206.2 236.3 206.6 237.5 207.1C238.7 207.6 239.9 208.2 241.2 208.8C242.4 209.4 243.6 210.1 244.8 210.9C246.1 211.6 247.3 212.4 248.5 213.2C249.7 214.0 250.9 214.8 252.2 215.7C253.4 216.6 254.6 217.5 255.8 218.4C257.0 219.2 258.4 220.2 259.3 220.7C260.3 221.2 261.2 221.2 261.6 221.3"/></g></g><g class="co"><path class="c" d="M175.1 138.3C174.8 138.0 174.4 137.4 174.3 136.9C174.1 136.5 173.6 135.3 173.1 134.2C172.6 133.2 172.1 132.0 172.0 131.5C171.9 131.0 171.7 130.3 171.5 130.0C171.3 129.7 171.1 129.0 171.0 128.1C170.9 127.1 170.7 126.5 170.5 126.0C169.8 125.0 169.8 115.3 170.4 113.8C171.1 112.3 171.2 107.2 170.6 106.2C170.3 105.8 170.1 105.1 170.0 104.4C169.9 103.8 169.7 103.0 169.5 102.7C169.0 101.7 168.9 101.0 169.3 100.2C169.4 99.8 169.7 98.9 169.9 98.3C170.2 97.4 170.4 97.0 171.9 95.5C174.1 93.2 174.4 92.2 173.5 90.3C172.6 88.5 173.1 88.2 176.4 88.2C179.7 88.2 179.9 88.3 179.3 89.9C178.6 92.0 178.9 93.3 180.7 95.1C182.7 97.2 183.0 98.1 183.0 102.0C182.9 105.1 182.9 105.3 182.5 106.2C181.8 107.5 181.8 115.1 182.4 117.7C182.9 119.6 182.9 120.6 182.4 122.2C182.1 123.3 182.0 123.8 182.0 125.9C182.0 128.0 182.0 128.3 181.6 129.1C181.4 129.5 181.1 130.3 181.0 130.8C180.9 131.2 180.7 131.8 180.5 132.1C180.3 132.4 180.1 133.0 180.0 133.5C179.6 135.4 178.0 138.0 176.8 138.6C176.1 139.0 175.7 138.9 175.1 138.3Z"/><path class="f an" d="M149.4 51.3C149.7 51.4 150.6 51.4 151.3 51.5C152.0 51.6 152.9 51.7 153.7 51.9C154.4 52.2 155.2 52.5 156.0 52.8C156.8 53.2 157.6 53.7 158.3 54.3C159.1 54.8 159.9 55.3 160.7 55.9C161.4 56.5 162.3 57.3 162.9 58.0C163.6 58.7 164.1 59.6 164.7 60.3C165.2 61.1 165.7 61.9 166.2 62.7C166.7 63.4 167.2 64.2 167.6 65.0C168.1 65.8 168.6 66.6 169.0 67.3C169.3 68.1 169.6 68.9 169.9 69.7C170.2 70.4 170.5 71.2 170.7 72.0C171.0 72.8 171.3 73.6 171.5 74.3C171.8 75.1 171.9 75.9 172.1 76.7C172.3 77.4 172.6 78.2 172.8 79.0C173.0 79.8 173.1 80.6 173.2 81.3C173.4 82.1 173.6 82.9 173.8 83.7C173.9 84.4 174.0 85.2 174.1 86.0C174.2 86.8 174.4 87.6 174.5 88.3C174.6 89.1 174.8 90.1 174.8 90.6C174.9 91.2 174.8 91.4 174.8 91.6"/><path class="f an" d="M203.1 51.5C202.8 51.5 201.9 51.4 201.2 51.5C200.5 51.5 199.6 51.7 198.8 51.9C198.1 52.1 197.3 52.4 196.5 52.8C195.7 53.2 194.9 53.7 194.2 54.2C193.4 54.8 192.6 55.3 191.8 55.9C191.1 56.5 190.3 57.3 189.6 58.0C188.9 58.7 188.3 59.6 187.7 60.3C187.1 61.1 186.5 61.9 186.0 62.7C185.6 63.4 185.2 64.2 184.8 65.0C184.4 65.8 184.0 66.6 183.7 67.3C183.3 68.1 182.9 68.9 182.6 69.7C182.3 70.4 182.0 71.2 181.8 72.0C181.5 72.8 181.2 73.6 181.0 74.3C180.8 75.1 180.7 75.9 180.5 76.7C180.3 77.4 180.0 78.2 179.8 79.0C179.7 79.8 179.5 80.6 179.4 81.3C179.2 82.1 179.0 82.9 178.9 83.7C178.7 84.4 178.7 85.2 178.6 86.0C178.4 86.8 178.2 87.6 178.0 88.3C177.8 89.1 177.5 90.1 177.4 90.6C177.3 91.2 177.3 91.4 177.3 91.6"/></g></svg>
+      <div class="camada cam-a">
+        <div class="moldura"><img src="assets/niu-cor.jpg" width="720" height="960" alt="Niu Bereta sentada em sua sala, em preto e branco"></div>
+        <div class="dizer"><h3 data-campo="reativa-titulo">A mulher reativa</h3><p data-campo="reativa-texto">Reage às situações sem saber de onde vem essa reação. Repete padrões de maneira inconsciente, sorri e segue fazendo o que precisa ser feito.</p></div>
       </div>
-      <div class="estado" aria-live="polite">
-        <div id="reativa"><h3 data-campo="reativa-titulo">A mulher reativa</h3><p data-campo="reativa-texto">Reage às situações sem saber de onde vem essa reação. Repete padrões de maneira inconsciente, sorri e segue fazendo o que precisa ser feito.</p></div>
-        <div id="intencional" hidden><h3 data-campo="intencional-titulo">A mulher intencional</h3><p data-campo="intencional-texto">Olha para a própria história com coragem, verdade e humildade. Alinha o autoconhecimento ao conhecimento do Alto e escolhe como quer viver.</p></div>
+      <div class="camada cam-b">
+        <div class="moldura"><img src="assets/niu-cor.jpg" width="720" height="960" alt="A mesma foto, agora em cores"></div>
+        <div class="dizer"><h3 data-campo="intencional-titulo">A mulher intencional</h3><p data-campo="intencional-texto">Olha para a própria história com coragem, verdade e humildade. Alinha o autoconhecimento ao conhecimento do Alto e escolhe como quer viver.</p></div>
       </div>
     </div>
   </section>
 
   <section class="mentoria" id="mentoria">
     <div class="dentro">
-      <img class="marca" src="assets/marca.png" width="821" height="224" alt="Mulher de Propósito">
+      <img class="marca" src="assets/marca.png" width="821" height="224" alt="Mulher de Propósito" loading="lazy">
       <ul class="temas" aria-label="Temas da mentoria"><li>Fé</li><li>Identidade</li><li>Propósito</li><li>Cura</li></ul>
       <div>
         <p data-campo="mentoria-1">Um espaço para conversarmos sobre os desafios que fazem parte da vida de toda mulher, com reflexão, conhecimento e ferramentas de desenvolvimento humano.</p>
@@ -217,51 +265,56 @@ img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{font-weight:400;text-w
     </div>
   </section>
 
-  <section class="agenda" id="agenda" aria-labelledby="agenda-titulo" hidden></section>
+  <section class="agenda" id="agenda" hidden></section>
 
   <section class="videos" id="videos">
-    <div class="dentro"><h2>Ouça da própria Niu</h2></div>
-    <div class="trilho" tabindex="0" aria-label="Vídeos">
-      <a class="video" href="https://www.instagram.com/eusoumulherdepropositos/reel/DhAn-1rOV7Q/" target="_blank" rel="noopener"><span><img src="assets/v2.jpg" width="640" height="800" alt="" loading="lazy"></span><strong data-campo="video-1">A graça de Deus na minha história</strong><small>2 min 33</small></a>
-      <a class="video" href="https://www.instagram.com/eusoumulherdepropositos/reel/DhST4s4Jq0n/" target="_blank" rel="noopener"><span><img src="assets/v3.jpg" width="640" height="800" alt="" loading="lazy"></span><strong data-campo="video-2">Os padrões que você repete sem perceber</strong><small>3 min 04</small></a>
-      <a class="video" href="https://www.instagram.com/eusoumulherdepropositos/reel/DgtI_bgJ85n/" target="_blank" rel="noopener"><span><img src="assets/v1.jpg" width="640" height="800" alt="" loading="lazy"></span><strong data-campo="video-3">Seja bem-vinda ao Mulher de Propósito</strong><small>3 min 04</small></a>
+    <div class="dentro">
+      <h2>Ouça da própria Niu</h2>
+      <div class="pilha">
+        <a class="cartao" style="--i:0" href="https://www.instagram.com/eusoumulherdepropositos/reel/DhAn-1rOV7Q/" target="_blank" rel="noopener"><span class="foto" style="display:block"><img src="assets/v2.jpg" width="720" height="800" alt="" loading="lazy"></span><span class="fala" style="display:block"><q>A graça de Deus não depende de uma história perfeita.</q><strong data-campo="video-1">A graça de Deus na minha história</strong><small>2 min 33</small></span></a>
+        <a class="cartao" style="--i:1" href="https://www.instagram.com/eusoumulherdepropositos/reel/DhST4s4Jq0n/" target="_blank" rel="noopener"><span class="foto" style="display:block"><img src="assets/v3.jpg" width="720" height="800" alt="" loading="lazy"></span><span class="fala" style="display:block"><q>Nós somos responsáveis por todas as áreas da nossa vida.</q><strong data-campo="video-2">Os padrões que você repete sem perceber</strong><small>3 min 04</small></span></a>
+        <a class="cartao" style="--i:2" href="https://www.instagram.com/eusoumulherdepropositos/reel/DgtI_bgJ85n/" target="_blank" rel="noopener"><span class="foto" style="display:block"><img src="assets/v1.jpg" width="720" height="800" alt="" loading="lazy"></span><span class="fala" style="display:block"><q>Estamos juntas nessa jornada.</q><strong data-campo="video-3">Seja bem-vinda ao Mulher de Propósito</strong><small>3 min 04</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="manha" id="despertar">
+    <div class="praia">
+      <div class="ceu-dia"></div><div class="sol-nasce"></div><div class="mar"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="noite"></div>
+      <div class="conta"><div class="dentro">
+        <h2>Despertar com Propósito</h2>
+        <p data-campo="despertar-texto">Encontros ao amanhecer, na praia, em Vila Velha.</p>
+        <a href="https://www.instagram.com/despertar.comproposito/" target="_blank" rel="noopener">Ver como foram</a>
+      </div></div>
     </div>
   </section>
 
   <section class="junto" id="junto">
     <div class="dentro">
-      <h2>Para caminhar juntas</h2>
+      <h2 class="vh">Para caminhar juntas</h2>
       <dl>
-        <div><dt>Jejum com Propósito</dt><dd><span data-campo="jejum-texto">Mulheres que jejuam juntas, em um grupo de WhatsApp.</span><br><a href="https://chat.whatsapp.com/IpJ4e3I6PriCHFwgO4vWa3" target="_blank" rel="noopener">Entrar no grupo</a></dd></div>
-        <div><dt>Despertar com Propósito</dt><dd><span data-campo="despertar-texto">Encontros ao amanhecer, na praia, em Vila Velha.</span><br><a href="https://www.instagram.com/despertar.comproposito/" target="_blank" rel="noopener">Ver como foram</a></dd></div>
+        <div id="jejum"><dt>Jejum com Propósito</dt><dd><span data-campo="jejum-texto">Mulheres que jejuam juntas, em um grupo de WhatsApp.</span><br><a href="https://chat.whatsapp.com/IpJ4e3I6PriCHFwgO4vWa3" target="_blank" rel="noopener">Entrar no grupo</a></dd></div>
         <div><dt>Juntas Somos Mais Fortes</dt><dd data-campo="livro-texto">O livro em que assino o capítulo “Comece por você!”.</dd></div>
       </dl>
     </div>
   </section>
 </main>
-<footer class="fecho"><div class="dentro">
+<footer class="fecho" id="redes"><div class="dentro">
   <blockquote>“Todas as coisas cooperam para o bem daqueles que amam a Deus.”<cite>Romanos 8:28</cite></blockquote>
   <ul class="redes"><li><a href="https://instagram.com/niubereta" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@niubereta" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@niubereta" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.threads.net/@niubereta" target="_blank" rel="noopener">Threads</a></li></ul>
   <small>Página de apresentação. Só vira oficial com a aprovação da Niu.</small>
 </div></footer>
+
+<button class="ir" type="button" aria-haspopup="dialog" aria-label="Atalhos"><img src="assets/icone.png" width="26" height="26" alt=""> <span>Atalhos</span></button>
+<dialog class="atalhos" aria-label="Atalhos da página">
+  <ul><li><a href="#mentoria" data-ir>Mentoria 2027</a></li><li><a href="#videos" data-ir>Vídeos</a></li><li><a href="#despertar" data-ir>Despertar com Propósito</a></li><li><a href="#jejum" data-ir>Grupo de jejum</a></li><li><a href="#redes" data-ir>Redes</a></li></ul>
+  <button type="button">Fechar</button>
+</dialog>
 <script src="js/dados.js"></script>
 <script src="js/pagina.js"></script>
-<script>
-(function(){
-  var h=document.documentElement,d=document,g=function(i){return d.getElementById(i)};
-  try{var t=localStorage.getItem('niu-tema');if(t)h.dataset.tema=t}catch(e){}
-  d.querySelector('.tema').addEventListener('click',function(){h.dataset.tema=h.dataset.tema==='claro'?'escuro':'claro';try{localStorage.setItem('niu-tema',h.dataset.tema)}catch(e){}});
-  var p=g('passa'),q=g('quadro'),mexeu=false;
-  function poe(v){q.style.setProperty('--x',v+'%');var i=v>=50;g('reativa').hidden=i;g('intencional').hidden=!i}
-  p.addEventListener('input',function(){mexeu=true;poe(+p.value)});
-  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!('IntersectionObserver' in window)){d.querySelectorAll('.sobe').forEach(function(e){e.classList.add('ja')});return}
-  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ja');o.unobserve(e.target)}})},{threshold:.2});
-  d.querySelectorAll('.sobe').forEach(function(e){o.observe(e)});
-  // a foto se mexe uma vez, sozinha, para mostrar que dá para arrastar
-  var o2=new IntersectionObserver(function(l){if(!l[0].isIntersecting)return;o2.disconnect();if(calmo)return;var t0=performance.now();(function a(n){if(mexeu)return;var k=Math.min(1,(n-t0)/1700),v=28+Math.sin(k*Math.PI)*16;p.value=v;poe(v);if(k<1)requestAnimationFrame(a)})(t0)},{threshold:.55});
-  o2.observe(q);
-})();
-</script>
+<script src="js/lib/gsap.min.js"></script>
+<script src="js/lib/ScrollTrigger.min.js"></script>
+<script src="js/lib/lenis.min.js"></script>
+<script src="js/cenas.js"></script>
 </body>
 </html>
