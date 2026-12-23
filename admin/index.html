@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel · Calendário 2027 · Niu Bereta</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Urbanist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="admin.css?v=123">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('niu-tema')}catch(e){}if(t!=='claro'&&t!=='escuro'){t=matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}document.documentElement.dataset.tema=t})();
+</script>
+</head>
+<body>
+
+<header class="adm-topo">
+  <div class="adm-marca">
+    <img src="../img/borboleta.png" alt="" width="40" height="25">
+    <div>
+      <p class="adm-nome">Seu calendário</p>
+      <p class="estado" id="estado" role="status" aria-live="polite">Mostrando a versão publicada</p>
+    </div>
+  </div>
+  <div class="adm-acoes">
+    <button class="bt contorno" id="descartar" type="button" hidden>Descartar</button>
+    <button class="bt" id="salvar" type="button">Salvar</button>
+    <button class="tema" id="tema" type="button" aria-label="Trocar entre claro e escuro">
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<p class="demo" role="note"><b>Demonstração.</b> O que você salva fica guardado só neste navegador. Na versão final, você entra com e-mail e senha, e a mudança aparece para todo mundo.</p>
+
+<div class="abas" role="tablist" aria-label="Painel">
+  <button type="button" role="tab" id="aba-editar" aria-controls="editor" aria-selected="true">Editar</button>
+  <button type="button" role="tab" id="aba-ver" aria-controls="vista" aria-selected="false" tabindex="-1">Ver como fica</button>
+</div>
+
+<main class="grade" data-aba="editar">
+  <section class="editor" id="editor" role="tabpanel" aria-labelledby="aba-editar">
+    <h1>Calendário 2027</h1>
+    <p class="explica">Cada cartão é um encontro que aparece na sua página. Se a data ou o local ainda não estão certos, deixe em “A definir”.</p>
+    <ul class="cartoes" id="cartoes"></ul>
+    <button class="bt contorno largo" id="adicionar" type="button">Adicionar evento</button>
+    <a class="ver-pagina" href="../index.html">Abrir a página</a>
+  </section>
+
+  <section class="vista" id="vista" role="tabpanel" aria-labelledby="aba-ver">
+    <iframe id="tela" title="Como a página fica" src="../index.html?painel#calendario"></iframe>
+    <p class="vista-nota">Aqui você vê a página mudando enquanto edita. Toque em Salvar para guardar.</p>
+  </section>
+</main>
+
+<dialog class="caixa" id="caixa">
+  <form method="dialog">
+    <h2 id="caixa-titulo"></h2>
+    <p id="caixa-texto"></p>
+    <div class="caixa-acoes">
+      <button class="bt contorno" value="nao" type="submit">Cancelar</button>
+      <button class="bt" value="sim" type="submit" id="caixa-sim">Sim</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../js/dados.js?v=123"></script>
+<script src="admin.js?v=123"></script>
+</body>
+</html>
