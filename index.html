@@ -1,109 +1,267 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Niu Bereta · Mentoria Mulher de Propósito 2027</title>
-<meta name="description" content="Niu Bereta, mentora de mulheres. A mentoria Mulher de Propósito volta em 2027.">
-<meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1B26" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Italiana&family=Urbanist:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="img/niu.png">
-<link rel="stylesheet" href="css/niu.css?v=123">
-<script>
-(function(){var m=new URLSearchParams(location.search).get('modo');var t=m==='escuro'?'escuro':m==='claro'?'claro':null;try{t=t||localStorage.getItem('niu-tema')}catch(e){}if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}document.documentElement.dataset.tema=t})();
-</script>
+<title>Niu Bereta | Mentora de mulheres</title>
+<meta name="description" content="Mentoria cristã para mulheres que cuidam de todo mundo e, por dentro, também precisam de cuidado.">
+<meta property="og:type" content="profile"><meta property="og:url" content="https://tdda1.github.io/talos-niu-bereta/"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Niu Bereta | Mentora de mulheres">
+<meta property="og:description" content="Comece, mulher, e comece por você. Conheça a história e a mentoria Mulher de Propósito.">
+<meta property="og:image" content="https://tdda1.github.io/talos-niu-bereta/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232325">
+<link rel="icon" type="image/png" href="assets/icone.png">
+<style>
+@font-face{font-family:Bodoni;src:url(assets/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Bodoni;src:url(assets/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--carvao:#232325;--carvao-2:#2f2f32;--giz:#f4f3f1;--giz-2:#c9c7c4;--petroleo:#0f6e84;--turquesa:#2fdccb;--marinho:#1f2a5c;--ceu:#e8f1f6;--papel:#ffffff;--tinta:#1f2a5c;--tinta-2:#46527a;--fio:rgba(31,42,92,.18);--serifa:Bodoni,"Bodoni 72",Didot,serif;--sans:Figtree,system-ui,sans-serif}
+[data-tema=escuro]{--ceu:#101a33;--papel:#16223f;--tinta:#eef3f8;--tinta-2:#b8c4dc;--fio:rgba(238,243,248,.2)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--carvao)}
+body{font:400 17px/1.6 var(--sans);color:var(--tinta);background:var(--ceu);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3{font-weight:400;text-wrap:balance}
+.dentro{width:min(100% - 44px,1120px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--turquesa);outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* barra: só o aviso de prévia e a troca de versão */
+.barra{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:10px 12px 0 22px;color:var(--giz);font-size:14px}
+.tema{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.tema svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+[data-tema=claro] .sol,[data-tema=escuro] .lua{display:none}
+
+/* entrada: o fio da arte dela corre a tela e abre a página */
+.vinheta{position:fixed;inset:0;z-index:20;background:var(--carvao);display:grid;place-items:center;animation:abre .5s 1.35s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.vinheta i{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--giz);transform-origin:right;animation:corre 1s cubic-bezier(.6,0,.2,1) both}
+.vinheta b{font:400 15px/1 var(--sans);color:var(--giz);background:var(--carvao);padding:0 18px;position:relative;opacity:0;animation:surge .5s .55s forwards}
+@keyframes corre{from{transform:scaleX(0)}}@keyframes surge{to{opacity:1}}@keyframes abre{to{clip-path:inset(0 0 100%)}}
+
+/* 1 · abertura: o retrato dela, inteiro, com a letra dela */
+.abertura{position:relative;background:var(--carvao) url(assets/grao.png);color:var(--giz);isolation:isolate}
+.abertura figure{position:relative}
+.abertura figure img{width:100%;height:auto}
+.abertura figure::after{content:"";position:absolute;inset:auto 0 -1px;height:34%;background:url(assets/grao.png),linear-gradient(transparent,var(--carvao))}
+.abertura .dito{margin-top:-46px;position:relative;padding-bottom:58px}
+.abertura h2{font:400 clamp(33px,10.4vw,60px)/1.04 var(--serifa);letter-spacing:-.012em}
+.abertura .dito p{margin:18px 0 28px;max-width:33ch;color:var(--giz-2)}
+.seta{display:inline-flex;align-items:center;gap:16px;min-height:48px;text-decoration:none;font-weight:600}
+.seta i{display:block;width:74px;height:1px;background:currentColor;position:relative;transition:width .35s}
+.seta i::after{content:"";position:absolute;right:-22px;top:-11px;width:22px;height:22px;border:1.4px solid currentColor;border-radius:4px;background:linear-gradient(45deg,transparent 46%,currentColor 46% 54%,transparent 54%) 7px 5px/6px 6px no-repeat,linear-gradient(-45deg,transparent 46%,currentColor 46% 54%,transparent 54%) 7px 11px/6px 6px no-repeat}
+.seta:hover i{width:96px}
+
+/* 2 · a história */
+.historia{background:var(--carvao-2) url(assets/grao.png);color:var(--giz)}
+.historia{position:relative}.historia::after{content:"";position:absolute;inset:auto 0 -1px;z-index:1;height:120px;background:linear-gradient(rgba(52,52,55,0),#343437);pointer-events:none}
+.historia .dentro{position:relative;z-index:2}
+.historia .foto{position:relative}
+.historia .foto img{width:100%;height:auto}
+.historia .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--carvao) 0,transparent 26% 62%,var(--carvao-2) 100%)}
+.tarja{display:inline;font:400 clamp(27px,7.4vw,44px)/1.5 var(--serifa);background:var(--petroleo);color:#fff;padding:.08em .34em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.historia h2{margin-top:-64px;position:relative}
+.historia .texto{padding:34px 0 72px;display:grid;gap:20px}
+.historia .texto p{max-width:56ch;color:#dedcd9}
+.fala{font:400 clamp(25px,6.7vw,38px)/1.24 var(--serifa);color:#fff!important;max-width:22ch!important;margin:6px 0}
+
+/* 3 · de reativa a intencional: a foto ganha cor na mão de quem lê */
+.virada{background:linear-gradient(#343437,var(--ceu) 46%);padding:0 0 70px}
+.virada h2{font:400 clamp(36px,10vw,64px)/1.02 var(--serifa);color:var(--giz);letter-spacing:-.012em}
+.virada .guia{color:var(--giz);margin:12px 0 26px;max-width:34ch}
+.quadro{--x:28%;position:relative;width:min(100%,360px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#999;touch-action:pan-y}
+.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quadro .pb{filter:grayscale(1) contrast(1.08) brightness(.86)}
+.quadro .cor{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.quadro .risco{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
+.quadro .risco::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%230f6e84' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m19 17-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E") center/100%;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.quadro input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.quadro input:focus-visible~.risco::after{outline:3px solid var(--turquesa);outline-offset:3px}
+.estado{min-height:176px;margin-top:24px;max-width:36ch}
+.estado h3{font:500 30px/1.1 var(--serifa);margin-bottom:8px}
+.estado p{color:var(--tinta-2)}
+.estado [hidden]{display:none}
+
+/* 4 · a mentoria */
+.mentoria{background:var(--papel);padding:64px 0 72px}
+.mentoria .marca{width:min(300px,82%);height:auto;margin-bottom:30px}
+[data-tema=escuro] .mentoria .marca{background:#eef3f8;border-radius:12px;padding:14px 16px}
+.temas{list-style:none;padding:0;font:400 clamp(46px,14.4vw,104px)/.98 var(--serifa);letter-spacing:-.02em;margin-bottom:26px}
+.temas li:nth-child(2){padding-left:.5em}.temas li:nth-child(3){color:var(--petroleo)}.temas li:nth-child(4){padding-left:1.1em}
+[data-tema=escuro] .temas li:nth-child(3){color:var(--turquesa)}
+.mentoria p{max-width:46ch;color:var(--tinta-2);margin-bottom:14px}
+.chama{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;margin-top:14px;border-radius:12px;background:var(--petroleo);color:#fff;font-weight:600;text-decoration:none;transition:background-color .2s}
+.chama:hover{background:#0b5a6d}
+
+/* 5 · vídeos */
+.videos{padding:64px 0 60px}
+.videos h2,.junto h2{font:400 clamp(34px,9.2vw,56px)/1.05 var(--serifa);letter-spacing:-.012em}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 22px 14px;margin-inline:auto;scrollbar-width:none;max-width:1164px}
+.trilho::-webkit-scrollbar{display:none}
+.video{flex:0 0 min(72vw,300px);scroll-snap-align:center;text-decoration:none;display:block}
+.video span{display:block;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#ccd}
+.video img{width:100%;height:100%;object-fit:cover}
+.video span::after{content:"";position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='%230f6e84'%3E%3Cpath d='M18 14.5v17l14-8.500z'/%3E%3C/svg%3E") center/100%}
+.video strong{display:block;font:500 21px/1.22 var(--serifa);margin-top:14px}
+.video small{font-size:15px;color:var(--tinta-2)}
+
+/* 6 · para caminhar junto */
+.junto{background:var(--papel);padding:64px 0 70px}
+.junto dl{margin-top:22px}
+.junto dl>div{padding:22px 0;border-top:1px solid var(--fio);display:grid;gap:6px;align-content:start}
+.junto dt{font:500 24px/1.2 var(--serifa)}
+.junto dd{margin:0;color:var(--tinta-2);max-width:48ch}
+.junto dd a{color:var(--petroleo);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+[data-tema=escuro] .junto dd a{color:var(--turquesa)}
+
+/* 7 · fecho */
+.fecho{background:var(--marinho);color:#fff;padding:66px 0 40px}
+.fecho blockquote{font:400 clamp(26px,7vw,42px)/1.24 var(--serifa);max-width:23ch}
+.fecho cite{display:block;font:400 15px/1.5 var(--sans);margin-top:14px;color:#c3cbe6}
+.redes{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px;margin:38px 0 30px}
+.redes a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+.fecho small{font-size:14px;color:#c3cbe6}
+
+/* agenda: só aparece com data marcada no painel */
+.agenda{background:var(--ceu);padding:64px 0 6px}
+.agenda[hidden]{display:none}
+.agenda h2{font:400 clamp(34px,9.2vw,56px)/1.05 var(--serifa);letter-spacing:-.012em}
+.agenda ol{list-style:none;padding:0;margin-top:22px}
+.agenda li{padding:22px 0;border-top:1px solid var(--fio);display:grid;gap:6px}
+.agenda time{font-weight:600;color:var(--petroleo)}
+[data-tema=escuro] .agenda time{color:var(--turquesa)}
+.agenda h3{font:500 24px/1.2 var(--serifa)}
+.agenda p{color:var(--tinta-2);max-width:48ch}
+.agenda a{color:var(--petroleo);font-weight:600;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;justify-self:start}
+[data-tema=escuro] .agenda a{color:var(--turquesa)}
+
+/* rascunho do painel, visto só neste navegador */
+.rascunho{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding:8px 22px calc(8px + env(safe-area-inset-bottom));background:var(--marinho);color:#fff;font-size:14px;border-top:1px solid rgba(255,255,255,.25)}
+.rascunho a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.com-rascunho body{padding-bottom:96px}
+
+.sobe{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.sobe.ja{opacity:1;transform:none}
+@media (min-width:860px){
+  body{font-size:18px}
+  .abertura{display:grid;grid-template-columns:minmax(0,540px) 1fr;align-items:center;column-gap:clamp(40px,6vw,96px);min-height:min(100svh,760px)}
+  .abertura figure{align-self:stretch}.abertura figure img{height:100%;object-fit:cover}
+  .abertura figure::after{inset:0 0 0 auto;width:36%;height:auto;background:linear-gradient(90deg,transparent,var(--carvao))}
+  .abertura .dito{margin:0;padding:90px 48px 60px 0;width:auto}
+  .abertura h2{font-size:clamp(54px,5.4vw,82px)}
+  .historia .foto img{max-height:520px;object-fit:cover;object-position:50% 40%}
+  .historia .texto{grid-template-columns:1fr 1fr;gap:22px 64px;align-items:start}.fala{grid-row:span 3;font-size:40px}
+  .virada .dentro{display:grid;grid-template-columns:360px 1fr;column-gap:72px;align-items:center}.virada .topo{grid-column:2;align-self:end}.quadro{grid-row:1/3}.estado{align-self:start}
+  .virada{padding-block:84px;background:#343437}.estado h3{color:var(--giz)}.estado p{color:var(--giz-2)}.trilho{overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-inline:22px}
+  .mentoria .dentro{display:grid;grid-template-columns:1.1fr 1fr;column-gap:64px;align-items:center}.temas{grid-row:1/3;margin:0}.mentoria .marca{align-self:end}
+  .junto dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+  .agenda ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+  .fecho .dentro{display:grid;grid-template-columns:1.4fr 1fr;column-gap:64px;align-items:end}.redes{margin:0}.fecho small{grid-column:1/-1;margin-top:46px}
+}
+@media (max-width:859px) and (orientation:landscape){.abertura{display:grid;grid-template-columns:44% 1fr;column-gap:26px;align-items:center}.abertura figure::after{inset:0 0 0 auto;width:34%;height:auto;background:linear-gradient(90deg,transparent,var(--carvao))}.abertura .dito{margin:0;padding:52px 22px 24px 0;width:auto}.abertura h2{font-size:34px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vinheta{display:none}.sobe{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
-
-<header class="topo">
-  <a class="assinatura" href="#inicio" aria-label="Início"><img class="so-claro" src="img/borboleta.png" alt="" width="52" height="33"><img class="so-escuro" src="img/borboleta-contorno-p.png" alt="" width="52" height="34"></a>
-  <button class="tema" type="button" aria-label="Trocar entre claro e escuro">
-    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-  </button>
+<div class="vinheta" aria-hidden="true"><i></i><b>Niu Bereta</b></div>
+<header class="barra"><span>Prévia</span>
+  <button class="tema" type="button" aria-label="Trocar entre claro e escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
 </header>
-
-<main id="inicio">
-
+<main>
   <section class="abertura">
-    <div class="anel-area">
-      <div class="anel" aria-hidden="true"></div>
-      <img class="retrato" src="img/niu.png" alt="Niu Bereta sentada, de vestido azul-claro, sorrindo para a câmera" width="720" height="990" fetchpriority="high">
+    <h1 class="vh">Niu Bereta, mentora de mulheres</h1>
+    <figure><img src="assets/abertura.jpg" width="1080" height="1346" alt="Retrato em preto e branco de Niu Bereta sorrindo, com a frase Conheça sua mentora Niu Bereta" fetchpriority="high"></figure>
+    <div class="dito dentro">
+      <h2 data-campo="abertura-titulo">Comece, mulher,<br>e comece por você.</h2>
+      <p data-campo="abertura-texto">Mentoria cristã para mulheres que cuidam de todo mundo e, por dentro, também precisam de cuidado.</p>
+      <a class="seta" href="#mentoria">Conhecer a mentoria <i aria-hidden="true"></i></a>
     </div>
-    <div class="apresenta">
-      <p class="papel">Mentora de mulheres</p>
-      <h1 class="nome">Niu Bereta</h1>
-      <p class="faixa">Comece por você!</p>
-      <p class="boas-vindas">Bem-vinda, mulher maravilhosa de Jesus. Em 2027, a mentoria volta, com um calendário de encontros.</p>
-      <div class="acoes">
-        <p class="marca-mp"><img class="mp-claro" src="img/marca-mp-claro.png" alt="Mulher de Propósito" width="821" height="224"><img class="mp-escuro" src="img/marca-mp-escuro.png" alt="Mulher de Propósito" width="821" height="224"></p>
-        <a class="botao principal" href="https://wa.me/5527999860324?text=Ol%C3%A1%2C%20Niu!%20Quero%20me%20inscrever%20na%20mentoria%20Mulher%20de%20Prop%C3%B3sito%202027." target="_blank" rel="noopener">Quero me inscrever</a>
-        <a class="fio-link" href="#calendario"><span>Ver o calendário 2027</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <section class="historia" id="historia">
+    <div class="foto"><img src="assets/louvor.jpg" width="1080" height="520" alt="Niu de olhos fechados e braços abertos, em um momento de louvor" loading="lazy"></div>
+    <div class="dentro">
+      <h2><span class="tarja" data-campo="historia-titulo">Antes do Mulher de Propósito, existia uma história</span></h2>
+      <div class="texto">
+        <p class="fala sobe" data-campo="historia-fala">“Se alguém me dissesse lá atrás que eu estaria aqui falando pra vocês sobre propósito, com certeza eu não acreditaria.”</p>
+        <p class="sobe" data-campo="historia-1">Busquei muito conhecimento de desenvolvimento pessoal para crescer, até chegar a um ponto de inflexão: ver que a minha capacidade humana é limitada. Eu precisava de algo mais profundo.</p>
+        <p class="sobe" data-campo="historia-2">Foi quando comecei a buscar a Deus de verdade. Resisti muito a esse chamado, até entender que era tempo de compartilhar processos que não precisam ser vividos em silêncio.</p>
+        <p class="sobe" data-campo="historia-3">O que Ele quer é um coração disposto e disponível. A graça não depende de uma história perfeita.</p>
       </div>
     </div>
   </section>
 
-  <section class="proposito" id="mentoria">
-    <div class="proposito-marca">
-      <img src="img/borboleta.png" alt="" width="176" height="111" class="proposito-borboleta so-claro"><img src="img/borboleta-contorno.png" alt="" width="176" height="114" class="proposito-borboleta so-escuro">
-      <p class="faixa-cartao">Mentoria</p>
-    </div>
-    <div class="proposito-texto">
-      <h2 class="titulo">Mulher de Propósito</h2>
-      <p>A mentoria da Niu com o Mulher de Propósito, de volta em 2027.</p>
-      <blockquote class="fala">
-        <p>“Que possamos crescer juntas em fé, identidade e propósito.”</p>
-        <cite>Niu Bereta</cite>
-      </blockquote>
-    </div>
-  </section>
-
-  <section class="calendario" id="calendario">
-    <div class="calendario-topo">
-      <h2 class="titulo">Calendário 2027</h2>
-      <p class="aviso" id="aviso">Datas a definir</p>
-    </div>
-    <ul class="eventos" id="eventos" aria-label="Encontros de 2027"></ul>
-    <noscript><p class="evento-desc">Para ver o calendário, ative o JavaScript, ou chame a Niu pelo WhatsApp.</p></noscript>
-    <div class="ano" hidden>
-      <h3 class="ano-titulo">O ano de 2027</h3>
-      <ul class="meses" id="meses" aria-label="Meses de 2027"></ul>
+  <section class="virada" id="virada">
+    <div class="dentro">
+      <div class="topo"><h2>De reativa a intencional</h2><p class="guia">Arraste a foto e veja o que muda.</p></div>
+      <div class="quadro" id="quadro">
+        <img class="pb" src="assets/niu-cor.jpg" width="720" height="960" alt="Niu Bereta sentada em sua sala, com uma estante de livros ao fundo" loading="lazy"><img class="cor" src="assets/niu-cor.jpg" width="720" height="960" alt="" loading="lazy">
+        <input type="range" min="0" max="100" value="28" id="passa" aria-label="Da mulher reativa para a mulher intencional"><span class="risco" aria-hidden="true"></span>
+      </div>
+      <div class="estado" aria-live="polite">
+        <div id="reativa"><h3 data-campo="reativa-titulo">A mulher reativa</h3><p data-campo="reativa-texto">Reage às situações sem saber de onde vem essa reação. Repete padrões de maneira inconsciente, sorri e segue fazendo o que precisa ser feito.</p></div>
+        <div id="intencional" hidden><h3 data-campo="intencional-titulo">A mulher intencional</h3><p data-campo="intencional-texto">Olha para a própria história com coragem, verdade e humildade. Alinha o autoconhecimento ao conhecimento do Alto e escolhe como quer viver.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="jejum">
-    <h2 class="titulo"><img class="so-claro" src="img/borboleta.png" alt="" width="40" height="25"><img class="so-escuro" src="img/borboleta-contorno-p.png" alt="" width="40" height="26">Jejum com Propósito</h2>
-    <p>O grupo de WhatsApp em que mulheres jejuam e oram juntas, com a Niu.</p>
-    <a class="botao" href="https://chat.whatsapp.com/IpJ4e3I6PriCHFwgO4vWa3" target="_blank" rel="noopener">Entrar no grupo</a>
+  <section class="mentoria" id="mentoria">
+    <div class="dentro">
+      <img class="marca" src="assets/marca.png" width="821" height="224" alt="Mulher de Propósito">
+      <ul class="temas" aria-label="Temas da mentoria"><li>Fé</li><li>Identidade</li><li>Propósito</li><li>Cura</li></ul>
+      <div>
+        <p data-campo="mentoria-1">Um espaço para conversarmos sobre os desafios que fazem parte da vida de toda mulher, com reflexão, conhecimento e ferramentas de desenvolvimento humano.</p>
+        <p data-campo="mentoria-2">A mentoria volta em 2027, com encontros ao longo do ano.</p>
+        <a class="chama" data-campo="mentoria-botao" data-zap="mentoria-mensagem" href="https://wa.me/5527999860324?text=Ol%C3%A1%2C%20Niu!%20Quero%20fazer%20parte%20da%20mentoria%20Mulher%20de%20Prop%C3%B3sito%20em%202027." target="_blank" rel="noopener">Quero fazer parte em 2027</a>
+      </div>
+    </div>
   </section>
 
+  <section class="agenda" id="agenda" aria-labelledby="agenda-titulo" hidden></section>
 
-  <section class="redes">
-    <h2 class="titulo"><span>Acompanhe</span><i aria-hidden="true"></i></h2>
-    <ul class="lista-redes">
-      <li><a href="https://instagram.com/niubereta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" class="cheio"/></svg><span>Instagram</span></a></li>
-      <li><a href="https://www.youtube.com/@niubereta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" class="cheio"/></svg><span>YouTube</span></a></li>
-      <li><a href="https://www.tiktok.com/@niubereta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.5"/></svg><span>TikTok</span></a></li>
-      <li><a href="https://www.threads.net/@niubereta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c-.6-2.9-2.6-4.2-5-4.2-3.2 0-5.3 2.4-5.3 5.6 0 3.4 2.2 5.9 5.6 5.9 2.7 0 4.9-1.5 4.9-3.9 0-2.2-1.9-3.3-4.2-3.3-2 0-3.3 1-3.3 2.4 0 1.2 1 2 2.4 2 2 0 3.2-1.6 3.2-4.6 0-4-2-6.6-6-6.6"/></svg><span>Threads</span></a></li>
-    </ul>
+  <section class="videos" id="videos">
+    <div class="dentro"><h2>Ouça da própria Niu</h2></div>
+    <div class="trilho" tabindex="0" aria-label="Vídeos">
+      <a class="video" href="https://www.instagram.com/eusoumulherdepropositos/reel/DhAn-1rOV7Q/" target="_blank" rel="noopener"><span><img src="assets/v2.jpg" width="640" height="800" alt="" loading="lazy"></span><strong data-campo="video-1">A graça de Deus na minha história</strong><small>2 min 33</small></a>
+      <a class="video" href="https://www.instagram.com/eusoumulherdepropositos/reel/DhST4s4Jq0n/" target="_blank" rel="noopener"><span><img src="assets/v3.jpg" width="640" height="800" alt="" loading="lazy"></span><strong data-campo="video-2">Os padrões que você repete sem perceber</strong><small>3 min 04</small></a>
+      <a class="video" href="https://www.instagram.com/eusoumulherdepropositos/reel/DgtI_bgJ85n/" target="_blank" rel="noopener"><span><img src="assets/v1.jpg" width="640" height="800" alt="" loading="lazy"></span><strong data-campo="video-3">Seja bem-vinda ao Mulher de Propósito</strong><small>3 min 04</small></a>
+    </div>
   </section>
 
+  <section class="junto" id="junto">
+    <div class="dentro">
+      <h2>Para caminhar juntas</h2>
+      <dl>
+        <div><dt>Jejum com Propósito</dt><dd><span data-campo="jejum-texto">Mulheres que jejuam juntas, em um grupo de WhatsApp.</span><br><a href="https://chat.whatsapp.com/IpJ4e3I6PriCHFwgO4vWa3" target="_blank" rel="noopener">Entrar no grupo</a></dd></div>
+        <div><dt>Despertar com Propósito</dt><dd><span data-campo="despertar-texto">Encontros ao amanhecer, na praia, em Vila Velha.</span><br><a href="https://www.instagram.com/despertar.comproposito/" target="_blank" rel="noopener">Ver como foram</a></dd></div>
+        <div><dt>Juntas Somos Mais Fortes</dt><dd data-campo="livro-texto">O livro em que assino o capítulo “Comece por você!”.</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
-
-<footer class="fecho">
-  <img class="fecho-borboleta" src="img/borboleta-contorno.png" alt="" width="132" height="85">
-  <p class="fecho-frase">Até o próximo encontro</p>
-  <p class="fecho-nome">Niu Bereta · Mentora de mulheres</p>
-  <span class="fecho-fio" aria-hidden="true"></span>
-  <p class="fecho-nota">Página de apresentação. Só vira oficial com a aprovação da Niu.</p>
-</footer>
-
-<script src="js/dados.js?v=123" defer></script>
-<script src="js/calendario.js?v=123" defer></script>
-<script src="js/niu.js?v=123" defer></script>
+<footer class="fecho"><div class="dentro">
+  <blockquote>“Todas as coisas cooperam para o bem daqueles que amam a Deus.”<cite>Romanos 8:28</cite></blockquote>
+  <ul class="redes"><li><a href="https://instagram.com/niubereta" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@niubereta" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@niubereta" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.threads.net/@niubereta" target="_blank" rel="noopener">Threads</a></li></ul>
+  <small>Página de apresentação. Só vira oficial com a aprovação da Niu.</small>
+</div></footer>
+<script src="js/dados.js"></script>
+<script src="js/pagina.js"></script>
+<script>
+(function(){
+  var h=document.documentElement,d=document,g=function(i){return d.getElementById(i)};
+  try{var t=localStorage.getItem('niu-tema');if(t)h.dataset.tema=t}catch(e){}
+  d.querySelector('.tema').addEventListener('click',function(){h.dataset.tema=h.dataset.tema==='claro'?'escuro':'claro';try{localStorage.setItem('niu-tema',h.dataset.tema)}catch(e){}});
+  var p=g('passa'),q=g('quadro'),mexeu=false;
+  function poe(v){q.style.setProperty('--x',v+'%');var i=v>=50;g('reativa').hidden=i;g('intencional').hidden=!i}
+  p.addEventListener('input',function(){mexeu=true;poe(+p.value)});
+  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)){d.querySelectorAll('.sobe').forEach(function(e){e.classList.add('ja')});return}
+  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ja');o.unobserve(e.target)}})},{threshold:.2});
+  d.querySelectorAll('.sobe').forEach(function(e){o.observe(e)});
+  // a foto se mexe uma vez, sozinha, para mostrar que dá para arrastar
+  var o2=new IntersectionObserver(function(l){if(!l[0].isIntersecting)return;o2.disconnect();if(calmo)return;var t0=performance.now();(function a(n){if(mexeu)return;var k=Math.min(1,(n-t0)/1700),v=28+Math.sin(k*Math.PI)*16;p.value=v;poe(v);if(k<1)requestAnimationFrame(a)})(t0)},{threshold:.55});
+  o2.observe(q);
+})();
+</script>
 </body>
 </html>
